@@ -1,5 +1,5 @@
 const features = [
-  ["Bedrooms", "Four bedrooms."],
+  ["Rooms", "Three rooms and a maid room."],
   ["Halls", "Living halls for guests."],
   ["Kitchen", "A kitchen in the home."],
   ["Parking", "On-site parking for 8–10 cars."],

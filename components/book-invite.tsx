@@ -19,7 +19,7 @@ export function BookInvite() {
         <p className="reserve-kicker">Private estate</p>
         <h2 className="reserve-title">Reserve the entire house.</h2>
         <p className="reserve-lead">
-          4,000 sq ft in Satellite Township, Padamughal. Four bedrooms, three bathrooms, living halls, a kitchen, and
+          4,000 sq ft in Satellite Township, Padamughal. Three rooms, a maid room, three bathrooms, living halls, a kitchen, and
           parking for 8–10 cars. The house is never shared.
         </p>
 

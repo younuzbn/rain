@@ -1,15 +1,15 @@
 import { Frame } from "@/components/frame";
 
 const bedrooms = [
-  { name: "Bedroom 1", position: "18% 70%", speed: 10 },
-  { name: "Bedroom 2", position: "80% 40%", speed: -8 },
-  { name: "Bedroom 3", position: "30% 80%", speed: 12 },
-  { name: "Bedroom 4", position: "50% 20%", speed: -10 },
+  { name: "Room 1", label: "Room", position: "18% 70%", speed: 10 },
+  { name: "Room 2", label: "Room", position: "80% 40%", speed: -8 },
+  { name: "Room 3", label: "Room", position: "30% 80%", speed: 12 },
+  { name: "Maid room", label: "Maid room", position: "50% 20%", speed: -10 },
 ];
 
 const offers = [
   ["Kitchen", "A kitchen is part of the home."],
-  ["4 bedrooms", "The home has four bedrooms."],
+  ["3 rooms + maid room", "Three rooms and a maid room."],
   ["Living halls", "Shared halls for the group."],
   ["Parking", "Free parking on the premises for 8–10 cars."],
   ["Verandah", "A long verandah with seating."],
@@ -26,14 +26,14 @@ export function Listing() {
         <p className="kicker">The stay</p>
         <h2>The whole house, for one group.</h2>
         <p className="section-lede">
-          Entire home in Satellite Township, Padamughal. Four bedrooms, living
+          Entire home in Satellite Township, Padamughal. Three rooms, a maid room, living
           halls, a kitchen, and a long verandah. Rates are on request.
         </p>
       </header>
 
       <div className="listing-grid">
         <div className="stay-copy">
-          <p className="specs">4 bedrooms · living halls · kitchen · parking for 8–10 cars</p>
+          <p className="specs">3 rooms + maid room · living halls · kitchen · parking for 8–10 cars</p>
 
           <section className="host-line">
             <h3>Hosted by Rain Homestay</h3>
@@ -47,7 +47,7 @@ export function Listing() {
           <div className="highlights">
             <article>
               <h3>Extra spacious</h3>
-              <p>About 4,000 sq ft, with four bedrooms and living halls.</p>
+              <p>About 4,000 sq ft, with three rooms, a maid room, and living halls.</p>
             </article>
             <article>
               <h3>Park on the premises</h3>
@@ -67,7 +67,7 @@ export function Listing() {
 
           <div id="sleep">
             <h3>Where you’ll sleep</h3>
-            <p className="fine-note">Four bedrooms. The photographs show the home’s verandah.</p>
+            <p className="fine-note">Three rooms and a maid room. The photographs show the home’s verandah.</p>
             <div className="sleep-row">
               {bedrooms.map((room) => (
                 <article key={room.name}>
@@ -80,7 +80,7 @@ export function Listing() {
                     alt={`${room.name}. The photograph shows the verandah at Rain Homestay.`}
                   />
                   <h3>{room.name}</h3>
-                  <p>Bedroom</p>
+                  <p>{room.label}</p>
                 </article>
               ))}
             </div>
@@ -117,7 +117,7 @@ export function Listing() {
           <div id="rules" className="know-grid">
             <div>
               <h3>House details</h3>
-              <p>Entire home. Four bedrooms, living halls, and a kitchen. About 4,000 sq ft.</p>
+              <p>Entire home. Three rooms, a maid room, living halls, and a kitchen. About 4,000 sq ft.</p>
             </div>
             <div>
               <h3>During your stay</h3>

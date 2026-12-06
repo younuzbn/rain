@@ -5,7 +5,7 @@ import { house, siteUrl } from "@/lib/site";
 import { amenityGroups, rates } from "@/lib/stay";
 
 const description =
-  "Request the entire Rain Homestay in Satellite Township, Padamughal, Kakkanad. Four bedrooms, three bathrooms, a full kitchen, and parking. ₹10,000 a night. Pickup and drop ₹1,500. Breakfast, lunch, or dinner ₹200 a person.";
+  "Request the entire Rain Homestay in Satellite Township, Padamughal, Kakkanad. Three rooms, a maid room, three bathrooms, a full kitchen, and parking. ₹10,000 a night. Pickup and drop ₹1,500. Breakfast, lunch, or dinner ₹200 a person.";
 
 export const metadata: Metadata = {
   title: "Request Rain Homestay — entire home in Kakkanad, Kochi",
@@ -41,7 +41,7 @@ const structuredData = {
     latitude: house.lat,
     longitude: house.lng,
   },
-  numberOfRooms: 4,
+  numberOfRooms: 3,
   amenityFeature: amenityGroups
     .flatMap((group) => group.items)
     .filter((item) => item.available)

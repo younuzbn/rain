@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DateBar } from "@/components/date-bar";
 
 const PHONE = "+918129730777";
 const EMAIL = "rainhomestaykochi@gmail.com";
@@ -61,11 +60,6 @@ export function Footer() {
             </div>
           </div>
         </div>
-
-        <aside className="foot-stay">
-          <h2>Check the house for your dates.</h2>
-          <DateBar variant="footer" />
-        </aside>
       </div>
 
       <div className="foot-base">

@@ -6,7 +6,7 @@ import { useRef } from "react";
 
 const stats = [
   { value: "4,000", label: "Sq ft under one roof" },
-  { value: "04", label: "Private suites" },
+  { value: "03", label: "Rooms, plus a maid room" },
   { value: "80 ft", label: "Timber verandah" },
   { value: "1", label: "Group at a time" },
 ];
@@ -17,28 +17,28 @@ const spaces = [
     title: "Balcony",
     text: "A curved balcony looking into the trees.",
     image: "/photos/balcony.webp",
-    href: "/#verandah",
+    href: "/#gallery",
   },
   {
     index: "02",
-    title: "Rain court",
-    text: "Open to the sky at the centre of the house.",
-    image: "/photos/balcony-hall.webp",
-    href: "/#verandah",
-  },
-  {
-    index: "03",
     title: "Living hall",
     text: "A long sofa for the whole group.",
     image: "/photos/living-wide.webp",
-    href: "/#verandah",
+    href: "/#gallery",
+  },
+  {
+    index: "03",
+    title: "Rooms",
+    text: "Three rooms and a maid room. The three rooms have air conditioning.",
+    image: "/photos/bedroom-teak.webp",
+    href: "/#suites",
   },
   {
     index: "04",
-    title: "Bedrooms",
-    text: "Teak and black wood beds. Three rooms have air conditioning.",
-    image: "/photos/bedroom-teak.webp",
-    href: "/#suites",
+    title: "Kitchen",
+    text: "A gas stove, fridge, and sink for the whole group.",
+    image: "/photos/kitchen.webp",
+    href: "/#gallery",
   },
 ];
 
@@ -58,7 +58,7 @@ export function HouseFigures() {
           <p className="house-kicker">The house</p>
           <h2>A private home, kept for one group.</h2>
           <p>
-            Four bedrooms, living halls, a kitchen, and a gated compound in
+            Three rooms, a maid room, living halls, a kitchen, and a gated compound in
             Satellite Township, Kakkanad. When you book, the house is yours alone.
           </p>
         </div>

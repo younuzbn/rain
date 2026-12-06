@@ -25,10 +25,10 @@ const photos = [
     lead: true,
   },
   {
-    src: "/courtyard-rain.webp",
-    alt: "Rain falling into the open courtyard at Rain Homestay",
-    title: "Rain court",
-    note: "Open to the sky",
+    src: "/photos/dining.webp",
+    alt: "The dining hall at Rain Homestay, with a glass-top table",
+    title: "Dining hall",
+    note: "A table for the group",
   },
   {
     src: "/photos/balcony.webp",
@@ -53,7 +53,7 @@ export function EstateManifesto() {
           </h2>
 
           <p className="philosophy-lead">
-            A private house in Satellite Township. Four suites, living halls,
+            A private house in Satellite Township. Three rooms, a maid room, living halls,
             a kitchen, and a gated compound — reserved for one group at a time.
           </p>
 

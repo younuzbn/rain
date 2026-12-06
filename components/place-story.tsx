@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { StayIcon } from "@/components/stay-icon";
 import {
@@ -14,10 +14,19 @@ import {
   rates,
 } from "@/lib/stay";
 
+const featuredSet = new Set(featuredAmenities);
+
 export function PlaceStory({ showBookLink = false }: { showBookLink?: boolean }) {
   const [aboutOpen, setAboutOpen] = useState(false);
-  const amenityRef = useRef<HTMLDialogElement>(null);
+  const [offersOpen, setOffersOpen] = useState(false);
   const amenityCount = allAmenities().length;
+  const extraGroups = amenityGroups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => !featuredSet.has(item.name)),
+    }))
+    .filter((group) => group.items.length > 0);
+  let offerDelay = 0;
 
   return (
     <div className="place-story">
@@ -81,8 +90,48 @@ export function PlaceStory({ showBookLink = false }: { showBookLink?: boolean })
             );
           })}
         </ul>
-        <button type="button" className="stay-outline" onClick={() => amenityRef.current?.showModal()}>
-          Show all {amenityCount} amenities
+        <div
+          className={offersOpen ? "stay-offers-more is-open" : "stay-offers-more"}
+          aria-hidden={offersOpen ? undefined : true}
+        >
+          <div className="stay-offers-more-inner">
+            {extraGroups.map((group) => {
+              const headingDelay = offerDelay;
+              offerDelay += 1;
+              return (
+                <section key={group.title}>
+                  <h3 style={{ ["--offer-delay" as string]: `${headingDelay * 48}ms` }}>{group.title}</h3>
+                  <ul className="stay-offers">
+                    {group.items.map((item) => {
+                      const delay = offerDelay;
+                      offerDelay += 1;
+                      return (
+                        <li
+                          key={item.name}
+                          className={item.available ? undefined : "is-off"}
+                          style={{ ["--offer-delay" as string]: `${delay * 48}ms` }}
+                        >
+                          <StayIcon name={item.icon} />
+                          <span>
+                            <strong>{item.available ? item.name : `Unavailable: ${item.name}`}</strong>
+                            {item.note ? <small>{item.note}</small> : null}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        </div>
+        <button
+          type="button"
+          className="stay-outline"
+          aria-expanded={offersOpen}
+          onClick={() => setOffersOpen((value) => !value)}
+        >
+          {offersOpen ? "Show less" : `Show all ${amenityCount} amenities`}
         </button>
       </section>
 
@@ -116,32 +165,6 @@ export function PlaceStory({ showBookLink = false }: { showBookLink?: boolean })
         )}
       </section>
 
-      <dialog className="stay-dialog" ref={amenityRef}>
-        <div className="stay-dialog-head">
-          <h2>What this place offers</h2>
-          <button type="button" onClick={() => amenityRef.current?.close()} aria-label="Close amenities">
-            ×
-          </button>
-        </div>
-        <div className="stay-dialog-body">
-          {amenityGroups.map((group) => (
-            <section key={group.title}>
-              <h3>{group.title}</h3>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item.name} className={item.available ? "" : "is-off"}>
-                    <StayIcon name={item.icon} />
-                    <span>
-                      <strong>{item.available ? item.name : `Unavailable: ${item.name}`}</strong>
-                      {item.note && <small>{item.note}</small>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </dialog>
     </div>
   );
 }

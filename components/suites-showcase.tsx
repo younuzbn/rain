@@ -26,14 +26,6 @@ const rooms = [
     image: "/photos/bedroom-wardrobe.webp",
     alt: "Bedroom with a wardrobe and a dressing mirror",
   },
-  {
-    index: "04",
-    name: "Teak bedroom",
-    bed: "Teak bed and side tables",
-    view: "Air conditioned",
-    image: "/photos/bedroom-teak-wide.webp",
-    alt: "The teak bedroom seen from the door",
-  },
 ];
 
 export function SuitesShowcase() {
@@ -43,13 +35,13 @@ export function SuitesShowcase() {
         <div className="stay-head">
           <p className="stay-kicker">
             <span>Accommodations</span>
-            <span>Four bedrooms, three with air conditioning</span>
+            <span>Three rooms and a maid room</span>
           </p>
           <div className="stay-intro">
             <h2>Spaces designed for deep rest, surrounded by gentle rain.</h2>
             <p>
-              When you reserve Rain Homestay, you reserve all four suites
-              exclusively. The house is yours alone.
+              When you reserve Rain Homestay, you reserve the three rooms and the maid room.
+              The three rooms have air conditioning. The house is yours alone.
             </p>
           </div>
         </div>

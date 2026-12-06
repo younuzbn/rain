@@ -76,7 +76,7 @@ export const amenityGroups: AmenityGroup[] = [
     items: [
       {
         name: "Air conditioning",
-        note: "Three bedrooms have air conditioning. One bedroom does not.",
+        note: "The three rooms have air conditioning. The maid room does not.",
         icon: "snow",
         available: true,
       },
@@ -292,7 +292,7 @@ export function placeLabel(place: string, other: string) {
 export const listingCopy = {
   title: "Rain Homestay",
   subtitle: "Entire home in Kakkanad, Kochi",
-  specs: ["4 bedrooms", "3 bathrooms", "One group at a time"],
+  specs: ["3 rooms + maid room", "3 bathrooms", "One group at a time"],
   highlights: [
     {
       icon: "pin",
@@ -307,7 +307,7 @@ export const listingCopy = {
     {
       icon: "home",
       title: "Spacious, for the whole group",
-      text: "Four bedrooms for families, friends, and business travellers. The house is never shared.",
+      text: "Three rooms and a maid room for families, friends, and business travellers. The house is never shared.",
     },
   ],
   about: [
@@ -315,7 +315,7 @@ export const listingCopy = {
     "The entire home is yours for the stay. One group at a time.",
   ],
   space: [
-    "A 4,000 sq ft house with four bedrooms and three bathrooms — two attached, and one shared. Three bedrooms have air conditioning. One bedroom does not.",
+    "A 4,000 sq ft house with three rooms, a maid room, and three bathrooms — two attached, and one shared. The three rooms have air conditioning. The maid room does not.",
     "Self check-in. An 80 ft timber verandah, living halls, and a kitchen with a gas stove, induction cooker, pressure cooker, pans, plates, glasses, bowls, a kettle, an air fryer, and a water purifier. Tea, coffee, sugar, and salt are in the kitchen.",
     "Smart TV with Airtel cable and OTT, high-speed wifi, and inverter backup. Hot water through the day and night. A top-load washing machine.",
   ],

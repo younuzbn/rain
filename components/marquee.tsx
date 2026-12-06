@@ -1,6 +1,6 @@
 const items = [
   "Entire home",
-  "Four bedrooms",
+  "Three rooms + maid room",
   "Padamughal",
   "4,000 sq ft",
   "Parking for 8–10 cars",

@@ -4,7 +4,6 @@ import { PlaceStory } from "@/components/place-story";
 import { listingCopy } from "@/lib/stay";
 import { EstateChapters } from "@/components/estate-chapters";
 import { EstateManifesto } from "@/components/estate-manifesto";
-import { HorizontalGallery } from "@/components/horizontal-gallery";
 import { SuitesShowcase } from "@/components/suites-showcase";
 import { Experiences } from "@/components/experiences";
 import { AsymmetricGallery } from "@/components/asymmetric-gallery";
@@ -33,9 +32,6 @@ export default function Home() {
       </section>
       <EstateChapters />
       <EstateManifesto />
-
-      {/* 3. Horizontal Parallax Exhibition: The Colonnaded Verandah, Nadumuttam, & Spaces */}
-      <HorizontalGallery />
 
       {/* 4. Interactive Accommodations Browser: The 4 Private Suites */}
       <SuitesShowcase />

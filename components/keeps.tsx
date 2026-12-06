@@ -1,6 +1,5 @@
 const keeps = [
   ["Breakfast", "Fruit, coffee, and a Kerala morning."],
-  ["The court", "Left open, so the rain has a place."],
   ["The city", "Directions to the nets, the synagogue, or a quiet lunch."],
   ["Evenings", "A backwater day or Kathakali, only when you ask."],
 ];

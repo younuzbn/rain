@@ -1,5 +1,5 @@
 const lineA = ["Monsoon", "Verandah", "Fort Kochi", "Laterite", "Arabian Sea", "Clay tile"];
-const lineB = ["Jew Town", "Pepper", "Courtyard", "Cheena vala", "Lime wash", "Rain"];
+const lineB = ["Jew Town", "Pepper", "Kakkanad", "Cheena vala", "Lime wash", "Rain"];
 
 function Row({
   words,

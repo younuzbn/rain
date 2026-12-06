@@ -36,7 +36,7 @@ export function Hero() {
           <Image
             className="hero-photo is-wide"
             src="/content-hero.webp"
-            alt="Rain Homestay at night in the rain, the courtyard wet and the rooms lit"
+            alt="Rain Homestay at night in the rain, with the rooms lit"
             fill
             priority
             quality={90}

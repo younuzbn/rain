@@ -9,7 +9,7 @@ const words = [
   "Clay tiles",
   "Jew Town",
   "Pepper",
-  "Courtyard",
+  "Padamughal",
   "Cheena vala",
 ];
 

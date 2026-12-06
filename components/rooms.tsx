@@ -3,8 +3,8 @@ import { Frame } from "@/components/frame";
 
 const cards = [
   {
-    title: "Four bedrooms",
-    detail: "The house has four bedrooms for the group staying together.",
+    title: "Three rooms",
+    detail: "Three rooms and a maid room, for the group staying together.",
     position: "22% 60%",
   },
   {

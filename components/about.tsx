@@ -2,7 +2,7 @@ import { Frame } from "@/components/frame";
 
 const facts = [
   ["Type", "Entire home"],
-  ["Bedrooms", "4"],
+  ["Rooms", "3 + maid room"],
   ["Area", "4,000 sq ft"],
   ["Parking", "8–10 cars"],
 ];
@@ -18,8 +18,8 @@ export function About() {
           <p className="kicker">The home</p>
           <h2>A stay in Padamughal, Kakkanad.</h2>
           <p className="section-lede">
-            Rain Homestay is an entire home in Satellite Township, with four
-            bedrooms, living halls, and a kitchen. Kochi is a short drive away.
+            Rain Homestay is an entire home in Satellite Township, with three
+            rooms, a maid room, living halls, and a kitchen. Kochi is a short drive away.
           </p>
         </header>
         <Frame
