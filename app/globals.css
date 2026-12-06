@@ -3101,6 +3101,75 @@ textarea {
   inset: 0;
 }
 
+.estate-chapter-media {
+  background: #141816;
+}
+
+.chapter-load {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  background: #141816;
+  color: #F7F4EE;
+  transition: opacity 0.45s ease;
+}
+
+.chapter-load.is-ready {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chapter-load-track {
+  width: min(180px, 46%);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(247, 244, 238, 0.22);
+}
+
+.chapter-load-track span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #F7F4EE;
+  transition: width 0.25s linear;
+}
+
+.chapter-load-track span.is-wait {
+  width: 38%;
+  animation: chapter-load-slide 1.15s ease-in-out infinite;
+}
+
+@keyframes chapter-load-slide {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(320%); }
+}
+
+.chapter-load p {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-load,
+  .chapter-load-track span {
+    transition: none;
+  }
+
+  .chapter-load-track span.is-wait {
+    animation: none;
+    width: 100%;
+    opacity: 0.45;
+  }
+}
+
 .estate-chapter-media video {
   width: 100%;
   height: 100%;
@@ -3199,12 +3268,15 @@ textarea {
     position: relative;
     inset: auto;
     width: 100%;
+    aspect-ratio: 16 / 9;
   }
 
   .estate-chapter-media video {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: contain;
   }
 
