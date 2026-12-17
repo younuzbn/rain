@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
+import { BookingConfirmation, type Confirmation } from "@/components/booking-confirmation";
 import { formatStayDate, StayCalendar } from "@/components/date-bar";
 import { PlaceStory } from "@/components/place-story";
 import { StayIcon } from "@/components/stay-icon";
@@ -11,7 +12,6 @@ import { house } from "@/lib/site";
 import { inr, parseEnquiry, quoteStay, rates, type EnquiryInput, type StayQuote } from "@/lib/stay";
 
 type Picking = "arrive" | "depart";
-type Receipt = { id: string; quote: StayQuote; stored: boolean };
 
 const facts = [
   { value: "4,000", label: "sq ft, entire home" },
@@ -64,7 +64,7 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
   const [wide, setWide] = useState(false);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
-  const [receipt, setReceipt] = useState<Receipt | null>(null);
+  const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [dock, setDock] = useState(false);
   const stayRef = useRef<HTMLDivElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
@@ -117,7 +117,6 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
 
   const patch = (next: Partial<EnquiryInput>) => {
     setFields((prev) => ({ ...prev, ...next }));
-    setReceipt(null);
   };
 
   const openCalendar = (field: Picking) => {
@@ -144,7 +143,6 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
       }));
       setPicking("depart");
       setError("");
-      setReceipt(null);
       return;
     }
     const limit = lastDepartFor(fields.arrive, unavailable);
@@ -191,7 +189,25 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
         setError(payload.error || "The request could not be sent. Try again.");
         return;
       }
-      setReceipt({ id: payload.id, quote: payload.quote, stored: payload.stored !== false });
+      const sent = parsed.value;
+      const text = composeMessage(sent, payload.quote, payload.id);
+      setConfirmation({
+        id: payload.id,
+        stored: payload.stored !== false,
+        name: sent.name,
+        arrive: sent.arrive,
+        depart: sent.depart,
+        guests: sent.guests,
+        nights: payload.quote.nights,
+        total: payload.quote.total,
+        whatsapp: `${house.whatsapp}?text=${encodeURIComponent(text)}`,
+        mailto: `mailto:${house.email}?subject=${encodeURIComponent(`Stay request ${payload.id}`)}&body=${encodeURIComponent(text)}`,
+      });
+      // Start the next request from a clean form.
+      setFields({ name: "", phone: "", email: "", arrive: "", depart: "", guests: 2, note: "" });
+      setOpen(false);
+      setPicking("arrive");
+      setHover("");
       refreshUnavailable();
     } catch {
       setError("The request could not reach the server. Try again.");
@@ -200,11 +216,6 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
     }
   };
 
-  const message = composeMessage(fields, receipt?.quote ?? quote, receipt?.id);
-  const mailto = `mailto:${house.email}?subject=${encodeURIComponent(
-    `Stay request ${receipt?.id ?? ""} ${fields.arrive}`.trim(),
-  )}&body=${encodeURIComponent(message)}`;
-  const whatsapp = `${house.whatsapp}?text=${encodeURIComponent(message)}`;
 
   const rangeEnd = picking === "depart" && hover && hover > fields.arrive ? hover : fields.depart;
   const now = today ? monthStart(today) : null;
@@ -220,6 +231,7 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
 
   return (
     <form className="rsv" onSubmit={submit} noValidate>
+      {confirmation && <BookingConfirmation confirmation={confirmation} onClose={() => setConfirmation(null)} />}
       <section className="rsv-hero">
         <Image
           src="/content-hero.webp"
@@ -439,26 +451,6 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
             {sending ? "Checking the total…" : "Request to book"}
           </button>
 
-          {receipt && (
-            <div className="rsv-receipt" role="status">
-              <p className="rsv-receipt-id">
-                {receipt.stored ? "Request sent" : "Request"} · {receipt.id}
-              </p>
-              <p>
-                Total {inr(receipt.quote.total)} for {receipt.quote.nights}{" "}
-                {receipt.quote.nights === 1 ? "night" : "nights"}.{" "}
-                {receipt.stored
-                  ? "The host has your request and these dates are held for you. You'll hear back on WhatsApp or email to confirm."
-                  : "Send it to the host to hold the dates."}
-              </p>
-              <div>
-                <a href={whatsapp} target="_blank" rel="noreferrer" className="is-primary">
-                  {receipt.stored ? "Message the host on WhatsApp" : "WhatsApp the host"}
-                </a>
-                {!receipt.stored && <a href={mailto}>Send by email</a>}
-              </div>
-            </div>
-          )}
         </div>
       </div>
 
