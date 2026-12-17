@@ -162,7 +162,7 @@ export function PlaceStory({
         </div>
         {showRates && (
           <p className="place-rate-line">
-            {inr(rates.nightly)} a night for the whole house. Pickup and drop {inr(rates.transfer)}. Breakfast, lunch, or
+            <s>{inr(rates.listNightly)}</s> {inr(rates.nightly)} a night for the whole house. Pickup and drop {inr(rates.transfer)}. Breakfast, lunch, or
             dinner {inr(rates.meal)} a person.
           </p>
         )}

@@ -57,7 +57,7 @@ export function EstateManifesto() {
             The entire estate. <em>Exclusively for your group.</em>
           </h2>
           <p className="sec-lede">
-            A private house in Satellite Township. Three rooms, a maid room, living halls, a kitchen, and a gated compound —
+            A private house in Satellite Township. Three rooms, living halls, a kitchen, and a gated compound —
             reserved for one group at a time.
           </p>
           <Link href="/book" className="sec-btn">

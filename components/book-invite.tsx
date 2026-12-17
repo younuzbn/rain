@@ -9,7 +9,7 @@ const WHATSAPP_URL =
 
 const facts = [
   { label: "The house", value: "One group at a time" },
-  { label: "A night", value: "₹8,000" },
+  { label: "A night", value: "₹8,000", was: "₹12,000" },
   { label: "Transfer", value: "Pickup and drop · ₹1,500" },
   { label: "Meals", value: "₹200 a person" },
 ];
@@ -31,7 +31,7 @@ export function BookInvite() {
             Reserve the <em>entire house.</em>
           </h2>
           <p className="cta-lead">
-            4,000 sq ft in Satellite Township, Padamughal. Three rooms, a maid room, three bathrooms, living halls, a kitchen,
+            4,000 sq ft in Satellite Township, Padamughal. Three rooms, three bathrooms, living halls, a kitchen,
             and parking for 8–10 cars. The house is never shared.
           </p>
 
@@ -39,7 +39,9 @@ export function BookInvite() {
             {facts.map((fact) => (
               <li key={fact.label}>
                 <span>{fact.label}</span>
-                <strong>{fact.value}</strong>
+                <strong>
+                  {"was" in fact && <s>{fact.was}</s>} {fact.value}
+                </strong>
               </li>
             ))}
           </ul>

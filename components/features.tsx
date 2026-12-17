@@ -1,10 +1,10 @@
 const features = [
-  ["Rooms", "Three rooms and a maid room."],
+  ["Rooms", "Three air-conditioned rooms."],
   ["Halls", "Living halls for guests."],
   ["Kitchen", "A kitchen in the home."],
   ["Parking", "On-site parking for 8–10 cars."],
   ["Area", "About 4,000 sq ft."],
-  ["Verandah", "Seating along the verandah."],
+  ["Verandah", "A 360 sq ft verandah with seating."],
 ];
 
 export function Features() {

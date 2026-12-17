@@ -357,6 +357,47 @@
   font-weight: 400;
 }
 
+.rsv-event {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--rsv-line);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.rsv-event:has(input:checked) {
+  border-color: var(--rsv-ink);
+  background: #fafaf8;
+}
+
+.rsv-event input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0.1rem 0 0;
+  accent-color: #1f4d38;
+  cursor: pointer;
+}
+
+.rsv-event span {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.rsv-event strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.rsv-event small {
+  color: var(--rsv-muted);
+  font-size: 0.85rem;
+}
+
 .rsv-message textarea {
   width: 100%;
   min-height: 6.5rem;
@@ -507,6 +548,17 @@
 .rsv-bill dd {
   margin: 0;
   font-variant-numeric: tabular-nums;
+}
+
+.rsv-bill .is-discount {
+  color: #1f7a4d;
+}
+
+.rsv-price-empty s {
+  margin-right: 0.3rem;
+  color: var(--rsv-soft);
+  font-size: 1.1rem;
+  font-weight: 500;
 }
 
 .rsv-bill .is-total {

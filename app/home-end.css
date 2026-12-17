@@ -496,6 +496,12 @@
   font-weight: 600;
 }
 
+.cta-facts s {
+  margin-right: 0.2rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+}
+
 .cta-dock {
   color: var(--end-ink);
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);

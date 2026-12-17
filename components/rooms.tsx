@@ -4,7 +4,7 @@ import { Frame } from "@/components/frame";
 const cards = [
   {
     title: "Three rooms",
-    detail: "Three rooms and a maid room, for the group staying together.",
+    detail: "Three rooms, for the group staying together.",
     position: "22% 60%",
   },
   {
@@ -14,7 +14,7 @@ const cards = [
   },
   {
     title: "The verandah",
-    detail: "A long verandah with seating. These photographs show that verandah.",
+    detail: "A 360 sq ft verandah with seating. These photographs show that verandah.",
     position: "70% 38%",
   },
 ];

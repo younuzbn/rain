@@ -8,7 +8,7 @@ export function Manifesto() {
       <div className="manifesto-grid">
         <div className="manifesto-copy">
           <p>
-            Three rooms and a maid room share a verandah long enough to lose an
+            Three rooms share a verandah long enough to lose an
             afternoon. Teak, lime wash, clay tiles.
           </p>
           <p>

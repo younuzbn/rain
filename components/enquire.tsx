@@ -9,13 +9,13 @@ import { PlaceStory } from "@/components/place-story";
 import { StayIcon } from "@/components/stay-icon";
 import { lastDepartFor, rangeIsFree, refreshUnavailable, useUnavailable } from "@/lib/availability";
 import { house } from "@/lib/site";
-import { inr, parseEnquiry, quoteStay, rates, type EnquiryInput, type StayQuote } from "@/lib/stay";
+import { inr, parseEnquiry, quoteStay, rates, type EnquiryInput, type StayQuote, inrLine } from "@/lib/stay";
 
 type Picking = "arrive" | "depart";
 
 const facts = [
   { value: "4,000", label: "sq ft, entire home" },
-  { value: "3 + 1", label: "rooms and a maid room" },
+  { value: "3", label: "air-conditioned rooms" },
   { value: "3", label: "bathrooms" },
   { value: `${rates.maxGuests}`, label: "guests at most" },
 ];
@@ -46,6 +46,7 @@ function readInitial(params: { get: (key: string) => string | null }): EnquiryIn
     depart: params.get("depart") ?? "",
     guests: Number.isInteger(guests) && guests >= 1 && guests <= rates.maxGuests ? guests : 2,
     note: suite ? `Interested in: ${suite}` : "",
+    groupEvent: false,
   };
 }
 
@@ -204,7 +205,7 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
         mailto: `mailto:${house.email}?subject=${encodeURIComponent(`Stay request ${payload.id}`)}&body=${encodeURIComponent(text)}`,
       });
       // Start the next request from a clean form.
-      setFields({ name: "", phone: "", email: "", arrive: "", depart: "", guests: 2, note: "" });
+      setFields({ name: "", phone: "", email: "", arrive: "", depart: "", guests: 2, note: "", groupEvent: false });
       setOpen(false);
       setPicking("arrive");
       setHover("");
@@ -247,7 +248,7 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
             Reserve <em>the whole house.</em>
           </h1>
           <p className="rsv-hero-lede">
-            One group at a time. A quiet, private home with an 80 ft verandah, a full kitchen, and parking for 8–10 cars.
+            One group at a time. A quiet, private home with a 360 sq ft verandah, a full kitchen, and parking for 8–10 cars.
           </p>
         </div>
         <ul className="rsv-facts">
@@ -366,6 +367,18 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
               onChange={(event) => patch({ note: event.target.value })}
             />
           </label>
+
+          <label className="rsv-event">
+            <input
+              type="checkbox"
+              checked={fields.groupEvent}
+              onChange={(event) => patch({ groupEvent: event.target.checked })}
+            />
+            <span>
+              <strong>Booking for a group event?</strong>
+              <small>Group events need a refundable deposit of {inr(rates.eventDeposit)}.</small>
+            </span>
+          </label>
         </section>
 
         <aside className="rsv-aside" ref={summaryRef} id="rsv-summary" aria-labelledby="rsv-price-title">
@@ -383,7 +396,7 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
 
             <ul className="rsv-specs">
               <li>
-                <strong>3 + 1</strong>
+                <strong>3</strong>
                 <span>rooms</span>
               </li>
               <li>
@@ -401,9 +414,9 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
               {quote.nights > 0 ? (
                 <dl className="rsv-bill">
                   {quote.lines.map((line) => (
-                    <div key={line.label}>
+                    <div key={line.label} className={line.discount ? "is-discount" : undefined}>
                       <dt>{line.label}</dt>
-                      <dd>{inr(line.amount)}</dd>
+                      <dd>{inrLine(line.amount)}</dd>
                     </div>
                   ))}
                   <div className="is-total">
@@ -413,7 +426,9 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
                 </dl>
               ) : (
                 <p className="rsv-price-empty">
-                  <strong>{inr(rates.nightly)}</strong>
+                  <strong>
+                    <s>{inr(rates.listNightly)}</s> {inr(rates.nightly)}
+                  </strong>
                   <span>a night for the whole house. Add your dates to see the total.</span>
                 </p>
               )}
@@ -528,8 +543,9 @@ function composeMessage(fields: EnquiryInput, quote: StayQuote, id?: string) {
     `Check-in: ${fields.arrive ? formatStayDate(fields.arrive) : "Not chosen"}`,
     `Check-out: ${fields.depart ? formatStayDate(fields.depart) : "Not chosen"}`,
     `Guests: ${fields.guests}`,
+    fields.groupEvent ? "Group event: yes" : "",
     "",
-    ...quote.lines.map((line) => `${line.label}: ${inr(line.amount)}`),
+    ...quote.lines.map((line) => `${line.label}: ${inrLine(line.amount)}`),
     quote.nights > 0 ? `Total: ${inr(quote.total)}` : "Total: add dates",
     "",
     fields.note.trim() ? `Note: ${fields.note.trim()}` : "",

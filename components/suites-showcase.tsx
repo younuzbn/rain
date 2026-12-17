@@ -46,14 +46,14 @@ export function SuitesShowcase() {
           <div>
             <p className="sec-kicker">
               <span>Accommodations</span>
-              <span>Three rooms and a maid room</span>
+              <span>Three rooms</span>
             </p>
             <h2 id="rooms-title" className="sec-title">
               Spaces designed for deep rest, <em>surrounded by gentle rain.</em>
             </h2>
           </div>
           <p className="sec-lede">
-            When you reserve Rain Homestay, you reserve the three rooms and the maid room. The three rooms have air
+            When you reserve Rain Homestay, you reserve all three rooms. Each has air
             conditioning. The house is yours alone.
           </p>
         </header>

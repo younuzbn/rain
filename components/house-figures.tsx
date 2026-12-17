@@ -6,8 +6,8 @@ import { useRef } from "react";
 
 const stats = [
   { value: "4,000", label: "Sq ft under one roof" },
-  { value: "03", label: "Rooms, plus a maid room" },
-  { value: "80 ft", label: "Timber verandah" },
+  { value: "03", label: "Air-conditioned rooms" },
+  { value: "360", label: "Sq ft verandah" },
   { value: "1", label: "Group at a time" },
 ];
 
@@ -29,7 +29,7 @@ const spaces = [
   {
     index: "03",
     title: "Rooms",
-    text: "Three rooms and a maid room. The three rooms have air conditioning.",
+    text: "Three rooms, each with air conditioning.",
     image: "/photos/bedroom-teak.webp",
     href: "/#suites",
   },
@@ -58,7 +58,7 @@ export function HouseFigures() {
           <p className="house-kicker">The house</p>
           <h2>A private home, kept for one group.</h2>
           <p>
-            Three rooms, a maid room, living halls, a kitchen, and a gated compound in
+            Three rooms, living halls, a kitchen, and a gated compound in
             Satellite Township, Kakkanad. When you book, the house is yours alone.
           </p>
         </div>

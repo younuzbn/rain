@@ -14,7 +14,7 @@ const chapters = [
     title: "the house",
     place: "Near Infopark",
     coords: ["10.0088° N", "76.3330° E"],
-    text: "Three rooms, a maid room, a full kitchen, and a quiet compound a short drive from the airport.",
+    text: "Three rooms, a full kitchen, and a quiet compound a short drive from the airport.",
     startAt: 10,
   },
 ];

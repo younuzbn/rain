@@ -1,7 +1,10 @@
 export const rates = {
+  /** Listed rate, shown struck through; guests pay `nightly`. */
+  listNightly: 12_000,
   nightly: 8_000,
   includedGuests: 8,
   extraGuest: 500,
+  eventDeposit: 5_000,
   transfer: 1_500,
   meal: 200,
   maxGuests: 16,
@@ -70,7 +73,7 @@ export const amenityGroups: AmenityGroup[] = [
     items: [
       {
         name: "Air conditioning",
-        note: "The three rooms have air conditioning. The maid room does not.",
+        note: "All three rooms have air conditioning.",
         icon: "snow",
         available: true,
       },
@@ -153,11 +156,13 @@ export type EnquiryInput = {
   arrive: string;
   depart: string;
   guests: number;
+  groupEvent: boolean;
 };
 
 export type QuoteLine = {
   label: string;
   amount: number;
+  discount?: boolean;
 };
 
 export type StayQuote = {
@@ -176,6 +181,11 @@ export function inr(amount: number) {
   }).format(amount);
 }
 
+/** Money for a bill line; discounts read as "−₹8,000". */
+export function inrLine(amount: number) {
+  return amount < 0 ? `−${inr(-amount)}` : inr(amount);
+}
+
 export function nightsOf(arrive: string, depart: string) {
   if (!isoDate.test(arrive) || !isoDate.test(depart) || depart <= arrive) return 0;
   const [ay, am, ad] = arrive.split("-").map(Number);
@@ -185,12 +195,14 @@ export function nightsOf(arrive: string, depart: string) {
   return Math.round((end - start) / 86_400_000);
 }
 
-export function quoteStay(input: Pick<EnquiryInput, "arrive" | "depart" | "guests">): StayQuote {
+export function quoteStay(input: Pick<EnquiryInput, "arrive" | "depart" | "guests"> & { groupEvent?: boolean }): StayQuote {
   const nights = nightsOf(input.arrive, input.depart);
   if (nights < 1 || input.guests < 1) return { nights: 0, lines: [], total: 0 };
 
   const nightsText = `${nights} ${nights === 1 ? "night" : "nights"}`;
-  const lines: QuoteLine[] = [{ label: `${inr(rates.nightly)} × ${nightsText}`, amount: rates.nightly * nights }];
+  const lines: QuoteLine[] = [{ label: `${inr(rates.listNightly)} × ${nightsText}`, amount: rates.listNightly * nights }];
+  const off = rates.listNightly - rates.nightly;
+  if (off > 0) lines.push({ label: "Discount", amount: -off * nights, discount: true });
   const extra = Math.max(0, input.guests - rates.includedGuests);
   if (extra > 0) {
     lines.push({
@@ -198,6 +210,7 @@ export function quoteStay(input: Pick<EnquiryInput, "arrive" | "depart" | "guest
       amount: extra * rates.extraGuest * nights,
     });
   }
+  if (input.groupEvent) lines.push({ label: "Refundable deposit", amount: rates.eventDeposit });
 
   return { nights, lines, total: lines.reduce((sum, line) => sum + line.amount, 0) };
 }
@@ -219,6 +232,7 @@ export function parseEnquiry(body: unknown): { ok: true; value: EnquiryInput } |
     arrive: text(raw.arrive, 10),
     depart: text(raw.depart, 10),
     guests,
+    groupEvent: raw.groupEvent === true,
   };
 
   if (value.name.length < 2) return { ok: false, error: "Add your name." };
@@ -237,7 +251,7 @@ export function parseEnquiry(body: unknown): { ok: true; value: EnquiryInput } |
 export const listingCopy = {
   title: "Rain Homestay",
   subtitle: "Entire home in Kakkanad, Kochi",
-  specs: ["3 rooms + maid room", "3 bathrooms", "One group at a time"],
+  specs: ["3 rooms", "3 bathrooms", "One group at a time"],
   highlights: [
     {
       icon: "pin",
@@ -252,7 +266,7 @@ export const listingCopy = {
     {
       icon: "home",
       title: "Spacious, for the whole group",
-      text: "Three rooms and a maid room for families, friends, and business travellers. The house is never shared.",
+      text: "Three rooms for families, friends, and business travellers. The house is never shared.",
     },
   ],
   about: [
@@ -260,8 +274,8 @@ export const listingCopy = {
     "The entire home is yours for the stay. One group at a time.",
   ],
   space: [
-    "A 4,000 sq ft house with three rooms, a maid room, and three bathrooms — two attached, and one shared. The three rooms have air conditioning. The maid room does not.",
-    "Self check-in. An 80 ft timber verandah, living halls, and a kitchen with a gas stove, induction cooker, pressure cooker, pans, plates, glasses, bowls, a kettle, an air fryer, and a water purifier. Tea, coffee, sugar, and salt are in the kitchen.",
+    "A 4,000 sq ft house with three rooms and three bathrooms — two attached, and one shared. All three rooms have air conditioning.",
+    "Self check-in. A 360 sq ft verandah, living halls, and a kitchen with a gas stove, induction cooker, pressure cooker, pans, plates, glasses, bowls, a kettle, an air fryer, and a water purifier. Tea, coffee, sugar, and salt are in the kitchen.",
     "Smart TV with Airtel cable and OTT, high-speed wifi, and inverter backup. Hot water through the day and night. A top-load washing machine.",
   ],
   access: "The entire house is for your group. Living halls, kitchen, verandah, and parking stay with the one booking.",
