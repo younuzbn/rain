@@ -9,7 +9,7 @@ const WHATSAPP_URL =
 
 const facts = [
   { label: "The house", value: "One group at a time" },
-  { label: "A night", value: "₹10,000" },
+  { label: "A night", value: "₹8,000" },
   { label: "Transfer", value: "Pickup and drop · ₹1,500" },
   { label: "Meals", value: "₹200 a person" },
 ];

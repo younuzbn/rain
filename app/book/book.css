@@ -345,6 +345,12 @@
   font-weight: 600;
 }
 
+.rsv-field em {
+  margin-left: 0.2rem;
+  color: var(--rsv-soft);
+  font-style: normal;
+}
+
 .rsv-message em {
   margin-left: 0.25rem;
   color: var(--rsv-soft);

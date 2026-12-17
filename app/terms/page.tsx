@@ -26,7 +26,7 @@ export default function TermsPage() {
 
         <h2>Dates and rates</h2>
         <p>
-          Check-in and check-out dates are a request. The host confirms whether those dates are free. The published rate is ₹10,000 a night for the whole house. Pickup and drop are ₹1,500 for the stay. Breakfast, lunch, and dinner are ₹200 a person when you ask for them. Nothing is charged on this website.
+          Check-in and check-out dates are a request. The host confirms whether those dates are free. The published rate is ₹8,000 a night for the whole house, for up to 8 guests, plus ₹500 a night for each guest after 8. Pickup and drop are ₹1,500 for the stay. Breakfast, lunch, and dinner are ₹200 a person when you ask for them. Nothing is charged on this website.
         </p>
 
         <h2>The group</h2>

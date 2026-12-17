@@ -343,9 +343,10 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
               />
             </label>
             <label className="rsv-field">
-              <span>Email</span>
+              <span>
+                Email <em>optional</em>
+              </span>
               <input
-                required
                 type="email"
                 autoComplete="email"
                 value={fields.email}

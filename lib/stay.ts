@@ -1,5 +1,7 @@
 export const rates = {
-  nightly: 10_000,
+  nightly: 8_000,
+  includedGuests: 8,
+  extraGuest: 500,
   transfer: 1_500,
   meal: 200,
   maxGuests: 16,
@@ -187,9 +189,15 @@ export function quoteStay(input: Pick<EnquiryInput, "arrive" | "depart" | "guest
   const nights = nightsOf(input.arrive, input.depart);
   if (nights < 1 || input.guests < 1) return { nights: 0, lines: [], total: 0 };
 
-  const lines: QuoteLine[] = [
-    { label: `${inr(rates.nightly)} × ${nights} ${nights === 1 ? "night" : "nights"}`, amount: rates.nightly * nights },
-  ];
+  const nightsText = `${nights} ${nights === 1 ? "night" : "nights"}`;
+  const lines: QuoteLine[] = [{ label: `${inr(rates.nightly)} × ${nightsText}`, amount: rates.nightly * nights }];
+  const extra = Math.max(0, input.guests - rates.includedGuests);
+  if (extra > 0) {
+    lines.push({
+      label: `${extra} extra ${extra === 1 ? "guest" : "guests"} × ${inr(rates.extraGuest)} × ${nightsText}`,
+      amount: extra * rates.extraGuest * nights,
+    });
+  }
 
   return { nights, lines, total: lines.reduce((sum, line) => sum + line.amount, 0) };
 }
@@ -215,7 +223,7 @@ export function parseEnquiry(body: unknown): { ok: true; value: EnquiryInput } |
 
   if (value.name.length < 2) return { ok: false, error: "Add your name." };
   if (value.phone.length < 8) return { ok: false, error: "Add a phone or WhatsApp number." };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email)) return { ok: false, error: "Add a valid email." };
+  if (value.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email)) return { ok: false, error: "Add a valid email." };
   if (!isoDate.test(value.arrive) || !isoDate.test(value.depart) || value.depart <= value.arrive) {
     return { ok: false, error: "Choose a check-in and a later check-out." };
   }

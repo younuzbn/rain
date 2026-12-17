@@ -6,7 +6,7 @@ import { amenityGroups, rates } from "@/lib/stay";
 import "./book.css";
 
 const description =
-  "Request the entire Rain Homestay in Satellite Township, Padamughal, Kakkanad. Three rooms, a maid room, three bathrooms, a full kitchen, and parking. ₹10,000 a night for the whole house.";
+  "Request the entire Rain Homestay in Satellite Township, Padamughal, Kakkanad. Three rooms, a maid room, three bathrooms, a full kitchen, and parking. ₹8,000 a night for up to 8 guests.";
 
 export const metadata: Metadata = {
   title: "Request Rain Homestay — entire home in Kakkanad, Kochi",

@@ -16,6 +16,8 @@ export async function GET() {
       rates: {
         currency: "INR",
         nightly: rates.nightly,
+        includedGuests: rates.includedGuests,
+        extraGuestPerNight: rates.extraGuest,
         transfer: rates.transfer,
         mealPerGuest: rates.meal,
         maxGuests: rates.maxGuests,
