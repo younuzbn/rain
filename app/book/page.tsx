@@ -3,9 +3,10 @@ import { Suspense } from "react";
 import { Enquire } from "@/components/enquire";
 import { house, siteUrl } from "@/lib/site";
 import { amenityGroups, rates } from "@/lib/stay";
+import "./book.css";
 
 const description =
-  "Request the entire Rain Homestay in Satellite Township, Padamughal, Kakkanad. Three rooms, a maid room, three bathrooms, a full kitchen, and parking. ₹10,000 a night. Pickup and drop ₹1,500. Breakfast, lunch, or dinner ₹200 a person.";
+  "Request the entire Rain Homestay in Satellite Township, Padamughal, Kakkanad. Three rooms, a maid room, three bathrooms, a full kitchen, and parking. ₹10,000 a night for the whole house.";
 
 export const metadata: Metadata = {
   title: "Request Rain Homestay — entire home in Kakkanad, Kochi",
@@ -63,7 +64,7 @@ export default function BookPage() {
   return (
     <main id="content" data-page="book">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <Suspense fallback={<p className="stay-intro">Loading the house…</p>}>
+      <Suspense fallback={<p className="rsv-loading">Loading the house…</p>}>
         <Enquire />
       </Suspense>
     </main>

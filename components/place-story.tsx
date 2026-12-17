@@ -16,7 +16,13 @@ import {
 
 const featuredSet = new Set(featuredAmenities);
 
-export function PlaceStory({ showBookLink = false }: { showBookLink?: boolean }) {
+export function PlaceStory({
+  showBookLink = false,
+  showRates = true,
+}: {
+  showBookLink?: boolean;
+  showRates?: boolean;
+}) {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [offersOpen, setOffersOpen] = useState(false);
   const amenityCount = allAmenities().length;
@@ -154,10 +160,12 @@ export function PlaceStory({ showBookLink = false }: { showBookLink?: boolean })
             <p>Infopark is about 3 km away. Fort Kochi is about 13 km. The airport is about 25 km. Uber, Rapido, Swiggy, and Zomato reach the house.</p>
           </article>
         </div>
-        <p className="place-rate-line">
-          {inr(rates.nightly)} a night for the whole house. Pickup and drop {inr(rates.transfer)}. Breakfast, lunch, or dinner{" "}
-          {inr(rates.meal)} a person.
-        </p>
+        {showRates && (
+          <p className="place-rate-line">
+            {inr(rates.nightly)} a night for the whole house. Pickup and drop {inr(rates.transfer)}. Breakfast, lunch, or
+            dinner {inr(rates.meal)} a person.
+          </p>
+        )}
         {showBookLink && (
           <Link href="/book" className="stay-outline place-book-link">
             Check these dates

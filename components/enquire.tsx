@@ -5,23 +5,32 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { formatStayDate, StayCalendar } from "@/components/date-bar";
 import { PlaceStory } from "@/components/place-story";
-import { mealOptions, transferPlaces, type MealId } from "@/lib/places";
 import { house } from "@/lib/site";
-import {
-  inr,
-  listingCopy,
-  parseEnquiry,
-  placeLabel,
-  quoteStay,
-  rates,
-  type EnquiryInput,
-  type StayQuote,
-} from "@/lib/stay";
+import { inr, parseEnquiry, quoteStay, rates, type EnquiryInput, type StayQuote } from "@/lib/stay";
 
 type Picking = "arrive" | "depart";
 type Receipt = { id: string; quote: StayQuote };
 
-const emptyMeals: EnquiryInput["meals"] = { breakfast: false, lunch: false, dinner: false };
+const facts = [
+  { value: "4,000", label: "sq ft, entire home" },
+  { value: "3 + 1", label: "rooms and a maid room" },
+  { value: "3", label: "bathrooms" },
+  { value: `${rates.maxGuests}`, label: "guests at most" },
+];
+
+const gallery = [
+  { src: "/photos/living-wide.webp", alt: "The living hall" },
+  { src: "/photos/balcony.webp", alt: "The curved balcony" },
+  { src: "/photos/bedroom-teak.webp", alt: "A bedroom with a teak bed" },
+  { src: "/photos/dining-wide.webp", alt: "The dining room" },
+  { src: "/photos/kitchen-wide.webp", alt: "The kitchen" },
+];
+
+const promises = [
+  "Nothing is charged on this website",
+  "The host confirms your dates",
+  "The house is never shared",
+];
 
 function monthStart(iso: string) {
   const [year, month] = iso.split("-").map(Number);
@@ -40,13 +49,6 @@ function readInitial(params: { get: (key: string) => string | null }): EnquiryIn
     depart: params.get("depart") ?? "",
     guests: Number.isInteger(guests) && guests >= 1 && guests <= rates.maxGuests ? guests : 2,
     note: suite ? `Interested in: ${suite}` : "",
-    pickup: false,
-    pickupPlace: "",
-    pickupOther: "",
-    dropoff: false,
-    dropPlace: "",
-    dropOther: "",
-    meals: { ...emptyMeals },
   };
 }
 
@@ -66,9 +68,10 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
+  const [dock, setDock] = useState(false);
   const stayRef = useRef<HTMLDivElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
-  const guestRef = useRef<HTMLDivElement>(null);
+  const summaryRef = useRef<HTMLElement>(null);
 
   const quote = useMemo(() => quoteStay(fields), [fields]);
 
@@ -85,12 +88,21 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
     return () => window.removeEventListener("resize", onResize);
   }, [initial.arrive]);
 
+  // The mobile dock shows only while the summary card is still below the screen.
+  useEffect(() => {
+    const target = summaryRef.current;
+    if (!target) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setDock(!entry.isIntersecting && entry.boundingClientRect.top > 0);
+    });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
+      if (event.key === "Escape") setOpen(false);
     };
     const onPointer = (event: PointerEvent) => {
       const target = event.target as Node;
@@ -146,6 +158,7 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
     if (!parsed.ok) {
       setError(parsed.error);
       if (parsed.error.includes("check-in")) {
+        stayRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
         setOpen(true);
         setPicking(fields.arrive ? "depart" : "arrive");
       }
@@ -187,72 +200,83 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
         (cursor.getFullYear() === now.getFullYear() && cursor.getMonth() > now.getMonth())),
   );
 
+  const nightsText = quote.nights > 0 ? `${quote.nights} ${quote.nights === 1 ? "night" : "nights"}` : "";
+  const guestsText = `${fields.guests} ${fields.guests === 1 ? "guest" : "guests"}`;
+
   return (
-    <form className="stay" onSubmit={submit}>
-      <div className="stay-gallery" aria-hidden="false">
-        <figure>
-          <Image src="/photos/exterior.webp" alt="The front of Rain Homestay" fill priority sizes="(max-width: 800px) 100vw, 60vw" />
-        </figure>
-        <figure>
-          <Image src="/photos/balcony.webp" alt="The curved balcony" fill sizes="20vw" />
-        </figure>
-        <figure>
-          <Image src="/photos/living-wide.webp" alt="The living hall" fill sizes="20vw" />
-        </figure>
-        <figure>
-          <Image src="/photos/bedroom-teak.webp" alt="A bedroom with a teak bed" fill sizes="20vw" />
-        </figure>
-      </div>
-
-      <header className="stay-intro">
-        <h1>{listingCopy.title}</h1>
-        <p>{listingCopy.subtitle}</p>
-        <ul className="stay-specs">
-          {listingCopy.specs.map((spec) => (
-            <li key={spec}>{spec}</li>
-          ))}
-        </ul>
-      </header>
-
-      <div className="stay-read">
-        <PlaceStory />
-      </div>
-
-      <section className="stay-confirm">
-        <div className="stay-confirm-copy">
-          <h2>Confirm the stay</h2>
-          <p>
-            <strong>{inr(rates.nightly)}</strong> a night for the whole house. Pickup and drop are {inr(rates.transfer)}{" "}
-            once. Each meal is {inr(rates.meal)} a person.
+    <form className="rsv" onSubmit={submit} noValidate>
+      <section className="rsv-hero">
+        <Image
+          src="/content-hero.webp"
+          alt="Rain Homestay on a monsoon evening"
+          fill
+          priority
+          sizes="100vw"
+          className="rsv-hero-img"
+        />
+        <div className="rsv-hero-copy">
+          <p className="rsv-eyebrow">Satellite Township · Kakkanad · Kochi</p>
+          <h1>
+            Reserve <em>the whole house.</em>
+          </h1>
+          <p className="rsv-hero-lede">
+            One group at a time. A quiet, private home with an 80 ft verandah, a full kitchen, and parking for 8–10 cars.
           </p>
         </div>
+        <ul className="rsv-facts">
+          {facts.map((fact) => (
+            <li key={fact.label}>
+              <strong>{fact.value}</strong>
+              <span>{fact.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <div className="stay-confirm-dates" ref={stayRef}>
-          <button
-            type="button"
-            className={open && picking === "arrive" ? "is-active" : ""}
-            aria-expanded={open && picking === "arrive"}
-            onClick={() => openCalendar("arrive")}
-          >
-            <span>Check-in</span>
-            <strong className={fields.arrive ? "" : "is-empty"}>
-              {fields.arrive ? formatStayDate(fields.arrive, false) : "Add date"}
-            </strong>
-          </button>
-          <button
-            type="button"
-            className={open && picking === "depart" ? "is-active" : ""}
-            aria-expanded={open && picking === "depart"}
-            onClick={() => openCalendar("depart")}
-          >
-            <span>Check-out</span>
-            <strong className={fields.depart ? "" : "is-empty"}>
-              {fields.depart ? formatStayDate(fields.depart, false) : "Add date"}
-            </strong>
-          </button>
-          <div className="stay-guest" ref={guestRef}>
-            <span>Guests</span>
+      <div className="rsv-layout">
+        <section className="rsv-step rsv-area-stay" aria-labelledby="rsv-stay-title">
+          <header className="rsv-step-head">
+            <span className="rsv-num">01</span>
             <div>
+              <h2 id="rsv-stay-title">Your stay</h2>
+              <p>Choose your dates and the size of your group.</p>
+            </div>
+          </header>
+
+          <div className="rsv-dates" ref={stayRef}>
+            <button
+              type="button"
+              className={`rsv-date ${open && picking === "arrive" ? "is-active" : ""}`}
+              aria-expanded={open && picking === "arrive"}
+              onClick={() => openCalendar("arrive")}
+            >
+              <span>Check-in</span>
+              <strong className={fields.arrive ? "" : "is-empty"}>
+                {fields.arrive ? formatStayDate(fields.arrive) : "Add date"}
+              </strong>
+            </button>
+            <span className="rsv-dates-arrow" aria-hidden="true">
+              {nightsText || "→"}
+            </span>
+            <button
+              type="button"
+              className={`rsv-date ${open && picking === "depart" ? "is-active" : ""}`}
+              aria-expanded={open && picking === "depart"}
+              onClick={() => openCalendar("depart")}
+            >
+              <span>Check-out</span>
+              <strong className={fields.depart ? "" : "is-empty"}>
+                {fields.depart ? formatStayDate(fields.depart) : "Add date"}
+              </strong>
+            </button>
+          </div>
+
+          <div className="rsv-guests">
+            <div>
+              <strong>Guests</strong>
+              <span>Up to {rates.maxGuests} in the house</span>
+            </div>
+            <div className="rsv-stepper">
               <button
                 type="button"
                 aria-label="Fewer guests"
@@ -261,9 +285,7 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
               >
                 −
               </button>
-              <strong>
-                {fields.guests} {fields.guests === 1 ? "guest" : "guests"}
-              </strong>
+              <output aria-live="polite">{fields.guests}</output>
               <button
                 type="button"
                 aria-label="More guests"
@@ -274,140 +296,180 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
               </button>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="stay-choices">
-          <button type="button" className="stay-choice" aria-pressed={fields.pickup} onClick={() => patch({ pickup: !fields.pickup })}>
-            <strong>Pickup</strong>
-            <span>{inr(rates.transfer)} with drop, once for the stay</span>
-          </button>
-          <button type="button" className="stay-choice" aria-pressed={fields.dropoff} onClick={() => patch({ dropoff: !fields.dropoff })}>
-            <strong>Drop</strong>
-            <span>Included in the same {inr(rates.transfer)}</span>
-          </button>
-          {mealOptions.map((meal) => (
-            <button
-              key={meal.id}
-              type="button"
-              className="stay-choice"
-              aria-pressed={fields.meals[meal.id]}
-              onClick={() => patch({ meals: { ...fields.meals, [meal.id]: !fields.meals[meal.id] } })}
-            >
-              <strong>{meal.label}</strong>
-              <span>{inr(rates.meal)} a person</span>
-            </button>
-          ))}
-        </div>
+        <section className="rsv-step rsv-area-details" aria-labelledby="rsv-details-title">
+          <header className="rsv-step-head">
+            <span className="rsv-num">02</span>
+            <div>
+              <h2 id="rsv-details-title">Your details</h2>
+              <p>The host replies on WhatsApp or email to confirm.</p>
+            </div>
+          </header>
 
-        {(fields.pickup || fields.dropoff) && (
-          <div className="stay-confirm-places">
-            {fields.pickup && (
-              <PlaceField
-                label="Pickup from"
-                value={fields.pickupPlace}
-                other={fields.pickupOther}
-                onPlace={(pickupPlace) => patch({ pickupPlace })}
-                onOther={(pickupOther) => patch({ pickupOther })}
+          <div className="rsv-fields">
+            <label className="rsv-field">
+              <span>Full name</span>
+              <input
+                required
+                autoComplete="name"
+                placeholder="As on your ID"
+                value={fields.name}
+                onChange={(event) => patch({ name: event.target.value })}
               />
-            )}
-            {fields.dropoff && (
-              <PlaceField
-                label="Drop at"
-                value={fields.dropPlace}
-                other={fields.dropOther}
-                onPlace={(dropPlace) => patch({ dropPlace })}
-                onOther={(dropOther) => patch({ dropOther })}
+            </label>
+            <label className="rsv-field">
+              <span>Phone or WhatsApp</span>
+              <input
+                required
+                type="tel"
+                autoComplete="tel"
+                placeholder="+91"
+                value={fields.phone}
+                onChange={(event) => patch({ phone: event.target.value })}
               />
-            )}
+            </label>
+            <label className="rsv-field rsv-field-wide">
+              <span>Email</span>
+              <input
+                required
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={fields.email}
+                onChange={(event) => patch({ email: event.target.value })}
+              />
+            </label>
+            <label className="rsv-field rsv-field-wide">
+              <span>
+                Message to the host <em>optional</em>
+              </span>
+              <textarea
+                rows={4}
+                placeholder="Arrival time, the occasion, anything the host should know"
+                value={fields.note}
+                onChange={(event) => patch({ note: event.target.value })}
+              />
+            </label>
           </div>
-        )}
+        </section>
 
-        <div className="stay-fields stay-confirm-fields">
-          <input
-            className="stay-input"
-            required
-            aria-label="Full name"
-            placeholder="Full name"
-            autoComplete="name"
-            value={fields.name}
-            onChange={(event) => patch({ name: event.target.value })}
-          />
-          <input
-            className="stay-input"
-            required
-            type="tel"
-            aria-label="Phone or WhatsApp"
-            placeholder="Phone or WhatsApp"
-            autoComplete="tel"
-            value={fields.phone}
-            onChange={(event) => patch({ phone: event.target.value })}
-          />
-          <input
-            className="stay-input"
-            required
-            type="email"
-            aria-label="Email"
-            placeholder="Email"
-            autoComplete="email"
-            value={fields.email}
-            onChange={(event) => patch({ email: event.target.value })}
-          />
-          <textarea
-            className="stay-input"
-            rows={3}
-            aria-label="Message to the host"
-            placeholder="Message to the host"
-            value={fields.note}
-            onChange={(event) => patch({ note: event.target.value })}
-          />
-        </div>
+        <aside className="rsv-area-summary" ref={summaryRef} id="rsv-summary">
+          <div className="rsv-card">
+            <div className="rsv-card-top">
+              <figure>
+                <Image src="/photos/living-wide.webp" alt="" fill sizes="96px" />
+              </figure>
+              <div>
+                <p className="rsv-card-kicker">Entire home</p>
+                <h3>Rain Homestay</h3>
+                <p>Kakkanad, Kochi</p>
+              </div>
+            </div>
 
-        <div className="stay-confirm-end">
-          {quote.nights > 0 ? (
-            <dl className="stay-bill">
-              {quote.lines.map((line) => (
-                <div key={line.label}>
-                  <dt>{line.label}</dt>
-                  <dd>{inr(line.amount)}</dd>
-                </div>
-              ))}
-              <div className="is-total">
-                <dt>Total</dt>
-                <dd>{inr(quote.total)}</dd>
+            <p className="rsv-price">
+              <strong>{inr(rates.nightly)}</strong>
+              <span>a night · the whole house</span>
+            </p>
+
+            <dl className="rsv-trip">
+              <div>
+                <dt>Dates</dt>
+                <dd>
+                  {fields.arrive && fields.depart
+                    ? `${formatStayDate(fields.arrive, false)} – ${formatStayDate(fields.depart, false)}`
+                    : "Not chosen"}
+                </dd>
+              </div>
+              <div>
+                <dt>Guests</dt>
+                <dd>{guestsText}</dd>
               </div>
             </dl>
-          ) : (
-            <p className="stay-confirm-wait">Add a check-in and check-out to see the total.</p>
-          )}
 
-          <div>
+            {quote.nights > 0 ? (
+              <dl className="rsv-bill">
+                {quote.lines.map((line) => (
+                  <div key={line.label}>
+                    <dt>{line.label}</dt>
+                    <dd>{inr(line.amount)}</dd>
+                  </div>
+                ))}
+                <div className="is-total">
+                  <dt>Total</dt>
+                  <dd>{inr(quote.total)}</dd>
+                </div>
+              </dl>
+            ) : (
+              <p className="rsv-wait">Add a check-in and check-out to see the total.</p>
+            )}
+
             {error && (
-              <p className="stay-error" role="alert">
+              <p className="rsv-error" role="alert">
                 {error}
               </p>
             )}
-            <button type="submit" className="stay-submit" disabled={sending}>
+
+            <button type="submit" className="rsv-submit" disabled={sending}>
               {sending ? "Checking the total…" : "Request to book"}
             </button>
-            <p className="stay-fine">You won&apos;t be charged yet. The host confirms the dates.</p>
+            <p className="rsv-fine">You won&apos;t be charged yet.</p>
+
             {receipt && (
-              <div className="stay-receipt">
-                <strong>Request {receipt.id}</strong>
+              <div className="rsv-receipt" role="status">
+                <p className="rsv-receipt-id">Request {receipt.id}</p>
                 <p>
                   Total {inr(receipt.quote.total)} for {receipt.quote.nights}{" "}
-                  {receipt.quote.nights === 1 ? "night" : "nights"}. The house inbox is not connected yet, so send this
-                  request on WhatsApp or email.
+                  {receipt.quote.nights === 1 ? "night" : "nights"}. Send it to the host to hold the dates.
                 </p>
-                <a href={whatsapp} target="_blank" rel="noreferrer">
-                  WhatsApp the host
-                </a>
-                <a href={mailto}>Send by email</a>
+                <div>
+                  <a href={whatsapp} target="_blank" rel="noreferrer" className="is-primary">
+                    WhatsApp the host
+                  </a>
+                  <a href={mailto}>Send by email</a>
+                </div>
               </div>
             )}
           </div>
-        </div>
-      </section>
 
+          <ul className="rsv-promises">
+            {promises.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </aside>
+
+        <section className="rsv-area-house" aria-labelledby="rsv-house-title">
+          <header className="rsv-house-head">
+            <p className="rsv-eyebrow is-dark">The house</p>
+            <h2 id="rsv-house-title">
+              What you are <em>booking.</em>
+            </h2>
+          </header>
+          <div className="rsv-gallery">
+            {gallery.map((photo, index) => (
+              <figure key={photo.src}>
+                <Image src={photo.src} alt={photo.alt} fill sizes={index === 0 ? "(max-width: 760px) 100vw, 40vw" : "20vw"} />
+              </figure>
+            ))}
+          </div>
+          <PlaceStory showRates={false} />
+        </section>
+      </div>
+
+      <div className={`rsv-dock ${dock ? "is-shown" : ""}`} aria-hidden={!dock}>
+        <p>
+          <strong>{quote.nights > 0 ? inr(quote.total) : inr(rates.nightly)}</strong>
+          <span>{quote.nights > 0 ? `${nightsText} · ${guestsText}` : "a night · whole house"}</span>
+        </p>
+        <button
+          type="button"
+          tabIndex={dock ? 0 : -1}
+          onClick={() => summaryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+        >
+          Review request
+        </button>
+      </div>
 
       {open && cursor && today && (
         <StayCalendar
@@ -436,52 +498,7 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
   );
 }
 
-function PlaceField({
-  label,
-  value,
-  other,
-  onPlace,
-  onOther,
-}: {
-  label: string;
-  value: string;
-  other: string;
-  onPlace: (value: string) => void;
-  onOther: (value: string) => void;
-}) {
-  return (
-    <div className="stay-place">
-      <label>
-        <span>{label}</span>
-        <select aria-label={label} value={value} onChange={(event) => onPlace(event.target.value)}>
-          <option value="">Choose a place</option>
-          {transferPlaces.map((group) => (
-            <optgroup key={group.label} label={group.label}>
-              {group.places.map((place) => (
-                <option key={place} value={place}>
-                  {place}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          <option value="other">Other location</option>
-        </select>
-      </label>
-      {value === "other" && (
-        <input
-          className="stay-input"
-          aria-label={`${label} address`}
-          placeholder="The address"
-          value={other}
-          onChange={(event) => onOther(event.target.value)}
-        />
-      )}
-    </div>
-  );
-}
-
 function composeMessage(fields: EnquiryInput, quote: StayQuote, id?: string) {
-  const meals = mealOptions.filter((meal) => fields.meals[meal.id]).map((meal) => meal.label);
   const lines = [
     id ? `Rain Homestay request ${id}` : "Rain Homestay stay request",
     "Entire home, Satellite Township, Padamughal, Kakkanad",
@@ -492,9 +509,6 @@ function composeMessage(fields: EnquiryInput, quote: StayQuote, id?: string) {
     `Check-in: ${fields.arrive ? formatStayDate(fields.arrive) : "Not chosen"}`,
     `Check-out: ${fields.depart ? formatStayDate(fields.depart) : "Not chosen"}`,
     `Guests: ${fields.guests}`,
-    `Pickup: ${fields.pickup ? placeLabel(fields.pickupPlace, fields.pickupOther) || "Place not chosen" : "No"}`,
-    `Drop: ${fields.dropoff ? placeLabel(fields.dropPlace, fields.dropOther) || "Place not chosen" : "No"}`,
-    `Meals: ${meals.length ? meals.join(", ") : "None"}`,
     "",
     ...quote.lines.map((line) => `${line.label}: ${inr(line.amount)}`),
     quote.nights > 0 ? `Total: ${inr(quote.total)}` : "Total: add dates",

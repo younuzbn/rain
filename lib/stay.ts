@@ -1,17 +1,9 @@
-import { mealOptions, transferPlaces, type MealId } from "@/lib/places";
-
 export const rates = {
   nightly: 10_000,
   transfer: 1_500,
   meal: 200,
   maxGuests: 16,
 } as const;
-
-export const mealLabels: Record<MealId, string> = {
-  breakfast: "Breakfast",
-  lunch: "Lunch",
-  dinner: "Dinner",
-};
 
 export type NearbyPlace = {
   name: string;
@@ -159,13 +151,6 @@ export type EnquiryInput = {
   arrive: string;
   depart: string;
   guests: number;
-  pickup: boolean;
-  pickupPlace: string;
-  pickupOther: string;
-  dropoff: boolean;
-  dropPlace: string;
-  dropOther: string;
-  meals: Record<MealId, boolean>;
 };
 
 export type QuoteLine = {
@@ -180,7 +165,6 @@ export type StayQuote = {
 };
 
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
-const knownPlaces = new Set<string>(transferPlaces.flatMap((group) => [...group.places]));
 
 export function inr(amount: number) {
   return new Intl.NumberFormat("en-IN", {
@@ -199,27 +183,13 @@ export function nightsOf(arrive: string, depart: string) {
   return Math.round((end - start) / 86_400_000);
 }
 
-export function quoteStay(input: Pick<EnquiryInput, "arrive" | "depart" | "guests" | "pickup" | "dropoff" | "meals">): StayQuote {
+export function quoteStay(input: Pick<EnquiryInput, "arrive" | "depart" | "guests">): StayQuote {
   const nights = nightsOf(input.arrive, input.depart);
   if (nights < 1 || input.guests < 1) return { nights: 0, lines: [], total: 0 };
 
   const lines: QuoteLine[] = [
     { label: `${inr(rates.nightly)} × ${nights} ${nights === 1 ? "night" : "nights"}`, amount: rates.nightly * nights },
   ];
-
-  if (input.pickup || input.dropoff) {
-    const label = input.pickup && input.dropoff ? "Pickup and drop" : input.pickup ? "Pickup" : "Drop";
-    lines.push({ label, amount: rates.transfer });
-  }
-
-  for (const meal of mealOptions) {
-    if (input.meals[meal.id]) {
-      lines.push({
-        label: `${meal.label} · ${inr(rates.meal)} × ${input.guests} ${input.guests === 1 ? "guest" : "guests"}`,
-        amount: rates.meal * input.guests,
-      });
-    }
-  }
 
   return { nights, lines, total: lines.reduce((sum, line) => sum + line.amount, 0) };
 }
@@ -228,17 +198,9 @@ function text(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-function placeError(label: string, place: string, other: string) {
-  if (!place) return `Choose a ${label} place.`;
-  if (place === "other") return other ? "" : `Write the ${label} address.`;
-  if (!knownPlaces.has(place)) return `Choose a ${label} place from the list.`;
-  return "";
-}
-
 export function parseEnquiry(body: unknown): { ok: true; value: EnquiryInput } | { ok: false; error: string } {
   if (!body || typeof body !== "object") return { ok: false, error: "The request was empty." };
   const raw = body as Record<string, unknown>;
-  const mealsRaw = raw.meals && typeof raw.meals === "object" ? (raw.meals as Record<string, unknown>) : {};
   const guests = typeof raw.guests === "number" ? raw.guests : Number(raw.guests);
 
   const value: EnquiryInput = {
@@ -249,17 +211,6 @@ export function parseEnquiry(body: unknown): { ok: true; value: EnquiryInput } |
     arrive: text(raw.arrive, 10),
     depart: text(raw.depart, 10),
     guests,
-    pickup: raw.pickup === true,
-    pickupPlace: text(raw.pickupPlace, 120),
-    pickupOther: text(raw.pickupOther, 160),
-    dropoff: raw.dropoff === true,
-    dropPlace: text(raw.dropPlace, 120),
-    dropOther: text(raw.dropOther, 160),
-    meals: {
-      breakfast: mealsRaw.breakfast === true,
-      lunch: mealsRaw.lunch === true,
-      dinner: mealsRaw.dinner === true,
-    },
   };
 
   if (value.name.length < 2) return { ok: false, error: "Add your name." };
@@ -272,21 +223,7 @@ export function parseEnquiry(body: unknown): { ok: true; value: EnquiryInput } |
     return { ok: false, error: `Choose between 1 and ${rates.maxGuests} guests.` };
   }
 
-  if (value.pickup) {
-    const problem = placeError("pickup", value.pickupPlace, value.pickupOther);
-    if (problem) return { ok: false, error: problem };
-  }
-  if (value.dropoff) {
-    const problem = placeError("drop", value.dropPlace, value.dropOther);
-    if (problem) return { ok: false, error: problem };
-  }
-
   return { ok: true, value };
-}
-
-export function placeLabel(place: string, other: string) {
-  if (place === "other") return other.trim();
-  return place;
 }
 
 export const listingCopy = {
