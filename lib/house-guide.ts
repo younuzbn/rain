@@ -57,6 +57,7 @@ export const rules: RuleGroup[] = [
       "Please keep the house peaceful, especially between 10 PM and 7 AM.",
       "Loud music, shouting and anything that disturbs the neighbours is not allowed.",
       "Parties and events need the host's written permission first. This is a residential street.",
+      "Bachelor parties are not allowed.",
     ],
   },
   {

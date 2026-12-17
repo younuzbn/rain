@@ -379,6 +379,7 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
               <small>Group events need a refundable deposit of {inr(rates.eventDeposit)}.</small>
             </span>
           </label>
+          <p className="rsv-rule">Bachelor parties are not allowed.</p>
         </section>
 
         <aside className="rsv-aside" ref={summaryRef} id="rsv-summary" aria-labelledby="rsv-price-title">
