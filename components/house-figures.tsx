@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 
 const stats = [
-  { value: "4,000", label: "Sq ft under one roof" },
+  { value: "4,100", label: "Sq ft under one roof" },
   { value: "03", label: "Air-conditioned rooms" },
   { value: "360", label: "Sq ft verandah" },
   { value: "1", label: "Group at a time" },

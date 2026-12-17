@@ -26,7 +26,7 @@ export function Rooms() {
         <p className="kicker">The house</p>
         <h2>Rooms, halls, and the verandah.</h2>
         <p className="section-lede">
-          About 4,000 sq ft in Padamughal, with a kitchen and parking for 8–10 cars.
+          About 4,100 sq ft in Padamughal, with a kitchen and parking for 8–10 cars.
           Rates are on request.
         </p>
         <Link className="btn" href="/book">

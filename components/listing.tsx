@@ -12,7 +12,7 @@ const offers = [
   ["Living halls", "Shared halls for the group."],
   ["Parking", "Free parking on the premises for 8–10 cars."],
   ["Verandah", "A 360 sq ft verandah with seating."],
-  ["4,000 sq ft", "The home is about 4,000 square feet."],
+  ["4,100 sq ft", "The home is about 4,100 square feet."],
 ];
 
 export function Listing() {
@@ -46,7 +46,7 @@ export function Listing() {
           <div className="highlights">
             <article>
               <h3>Extra spacious</h3>
-              <p>About 4,000 sq ft, with three rooms and living halls.</p>
+              <p>About 4,100 sq ft, with three rooms and living halls.</p>
             </article>
             <article>
               <h3>Park on the premises</h3>
@@ -116,7 +116,7 @@ export function Listing() {
           <div id="rules" className="know-grid">
             <div>
               <h3>House details</h3>
-              <p>Entire home. Three rooms, living halls, and a kitchen. About 4,000 sq ft.</p>
+              <p>Entire home. Three rooms, living halls, and a kitchen. About 4,100 sq ft.</p>
             </div>
             <div>
               <h3>During your stay</h3>

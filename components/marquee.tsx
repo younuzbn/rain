@@ -2,7 +2,7 @@ const items = [
   "Entire home",
   "Three rooms",
   "Padamughal",
-  "4,000 sq ft",
+  "4,100 sq ft",
   "Parking for 8–10 cars",
   "Kakkanad",
 ];

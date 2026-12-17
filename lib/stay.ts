@@ -274,7 +274,7 @@ export const listingCopy = {
     "The entire home is yours for the stay. One group at a time.",
   ],
   space: [
-    "A 4,000 sq ft house with three rooms and three bathrooms — two attached, and one shared. All three rooms have air conditioning.",
+    "A 4,100 sq ft house with three rooms and three bathrooms — two attached, and one shared. All three rooms have air conditioning.",
     "Self check-in. A 360 sq ft verandah, living halls, and a kitchen with a gas stove, induction cooker, pressure cooker, pans, plates, glasses, bowls, a kettle, an air fryer, and a water purifier. Tea, coffee, sugar, and salt are in the kitchen.",
     "Smart TV with Airtel cable and OTT, high-speed wifi, and inverter backup. Hot water through the day and night. A top-load washing machine.",
   ],

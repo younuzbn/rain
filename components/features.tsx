@@ -3,7 +3,7 @@ const features = [
   ["Halls", "Living halls for guests."],
   ["Kitchen", "A kitchen in the home."],
   ["Parking", "On-site parking for 8–10 cars."],
-  ["Area", "About 4,000 sq ft."],
+  ["Area", "About 4,100 sq ft."],
   ["Verandah", "A 360 sq ft verandah with seating."],
 ];
 

@@ -14,7 +14,7 @@ import { inr, parseEnquiry, quoteStay, rates, type EnquiryInput, type StayQuote,
 type Picking = "arrive" | "depart";
 
 const facts = [
-  { value: "4,000", label: "sq ft, entire home" },
+  { value: "4,100", label: "sq ft, entire home" },
   { value: "3", label: "air-conditioned rooms" },
   { value: "3", label: "bathrooms" },
   { value: `${rates.maxGuests}`, label: "guests at most" },

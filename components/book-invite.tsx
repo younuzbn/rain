@@ -31,7 +31,7 @@ export function BookInvite() {
             Reserve the <em>entire house.</em>
           </h2>
           <p className="cta-lead">
-            4,000 sq ft in Satellite Township, Padamughal. Three rooms, three bathrooms, living halls, a kitchen,
+            4,100 sq ft in Satellite Township, Padamughal. Three rooms, three bathrooms, living halls, a kitchen,
             and parking for 8–10 cars. The house is never shared.
           </p>
 

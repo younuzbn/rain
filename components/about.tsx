@@ -3,7 +3,7 @@ import { Frame } from "@/components/frame";
 const facts = [
   ["Type", "Entire home"],
   ["Rooms", "3"],
-  ["Area", "4,000 sq ft"],
+  ["Area", "4,100 sq ft"],
   ["Parking", "8–10 cars"],
 ];
 
