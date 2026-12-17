@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { StayIcon } from "@/components/stay-icon";
 
 const rooms = [
   {
@@ -28,65 +29,89 @@ const rooms = [
   },
 ];
 
+const kitchen = [
+  { icon: "pot", label: "Gas stove" },
+  { icon: "fridge", label: "Fridge" },
+  { icon: "fryer", label: "Air fryer" },
+  { icon: "kettle", label: "Kettle" },
+  { icon: "water", label: "Water purifier" },
+  { icon: "table", label: "Dining table" },
+];
+
 export function SuitesShowcase() {
   return (
-    <section className="suites-section" id="suites">
-      <div className="stay">
-        <div className="stay-head">
-          <p className="stay-kicker">
-            <span>Accommodations</span>
-            <span>Three rooms and a maid room</span>
-          </p>
-          <div className="stay-intro">
-            <h2>Spaces designed for deep rest, surrounded by gentle rain.</h2>
-            <p>
-              When you reserve Rain Homestay, you reserve the three rooms and the maid room.
-              The three rooms have air conditioning. The house is yours alone.
+    <section className="rooms" id="suites" aria-labelledby="rooms-title">
+      <div className="rooms-inner">
+        <header className="rooms-head">
+          <div>
+            <p className="sec-kicker">
+              <span>Accommodations</span>
+              <span>Three rooms and a maid room</span>
             </p>
+            <h2 id="rooms-title" className="sec-title">
+              Spaces designed for deep rest, <em>surrounded by gentle rain.</em>
+            </h2>
           </div>
-        </div>
+          <p className="sec-lede">
+            When you reserve Rain Homestay, you reserve the three rooms and the maid room. The three rooms have air
+            conditioning. The house is yours alone.
+          </p>
+        </header>
+      </div>
 
-        <div className="stay-grid">
-          {rooms.map((room) => (
-            <article key={room.index} className="stay-card">
-              <div className="stay-photo">
-                <Image
-                  src={room.image}
-                  alt={room.alt}
-                  fill
-                  sizes="(max-width: 700px) 92vw, 22vw"
-                  style={{ objectFit: "cover" }}
-                />
-                <span>{room.index}</span>
-              </div>
+      <div className="rooms-track" role="list" aria-label="The bedrooms">
+        {rooms.map((room) => (
+          <article key={room.index} className="room-card" role="listitem">
+            <Image src={room.image} alt={room.alt} fill sizes="(max-width: 700px) 80vw, 32vw" />
+            <span className="room-index">{room.index}</span>
+            <div className="room-info">
               <h3>{room.name}</h3>
-              <p>{room.bed}</p>
-              <p>{room.view}</p>
-            </article>
-          ))}
-        </div>
+              <ul>
+                <li>{room.bed}</li>
+                <li>
+                  <StayIcon name="snow" />
+                  {room.view}
+                </li>
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
 
-        <article className="stay-shared">
-          <div className="stay-shared-photo">
+      <div className="rooms-inner">
+        <article className="kitchen">
+          <div className="kitchen-photo">
             <Image
               src="/photos/kitchen.webp"
               alt="The kitchen with a gas stove, fridge, and sink"
               fill
-              sizes="(max-width: 800px) 92vw, 46vw"
-              style={{ objectFit: "cover" }}
+              sizes="(max-width: 900px) 92vw, 56vw"
             />
           </div>
-          <div className="stay-shared-copy">
-            <p className="stay-kicker">
+          <div className="kitchen-copy">
+            <p className="sec-kicker">
               <span>The whole house</span>
             </p>
-            <h3>The kitchen, for the whole group.</h3>
+            <h3>
+              The kitchen, <em>for the whole group.</em>
+            </h3>
             <p>
-              A gas stove, fridge, and sink stay with the booking. The dining
-              hall next door has a glass-top table for the group.
+              A gas stove, fridge, and sink stay with the booking. The dining hall next door has a glass-top table for the
+              group.
             </p>
-            <Link href="/book" className="btn-luxury-primary">
+            <ul className="kitchen-list">
+              {kitchen.map((item) => (
+                <li key={item.label}>
+                  <StayIcon name={item.icon} />
+                  {item.label}
+                </li>
+              ))}
+            </ul>
+            <Link href="/book" className="sec-btn">
               Request dates
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
             </Link>
           </div>
         </article>

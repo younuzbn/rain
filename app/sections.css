@@ -1,0 +1,702 @@
+/* ==========================================================================
+   HOME — PHILOSOPHY, ROOMS, KITCHEN, HOSPITALITY
+   ========================================================================== */
+
+.phil,
+.rooms,
+.hosp {
+  --sec-ink: #1a1f1c;
+  --sec-muted: #5c6560;
+  --sec-soft: #8a918c;
+  --sec-line: rgba(26, 31, 28, 0.1);
+  --sec-cream: #f6f4ef;
+  --sec-green: #1f4d38;
+  --sec-wrap: max(var(--pad), calc((100% - 1400px) / 2));
+  --sec-radius: clamp(18px, 2vw, 28px);
+  --sec-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  color: var(--sec-ink);
+}
+
+.phil-inner,
+.rooms-inner,
+.hosp-inner {
+  padding: 0 var(--sec-wrap);
+}
+
+/* Shared type */
+
+.sec-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  margin: 0;
+  color: var(--sec-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sec-kicker span:first-child {
+  color: var(--sec-green);
+}
+
+.sec-title {
+  max-width: 18ch;
+  margin: 0.9rem 0 0;
+  font-size: clamp(2.2rem, 4.8vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.sec-title em,
+.kitchen-copy h3 em {
+  font-style: normal;
+  color: var(--sec-soft);
+}
+
+.sec-lede {
+  max-width: 34rem;
+  margin: 1.1rem 0 0;
+  color: var(--sec-muted);
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.6;
+}
+
+.sec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 50px;
+  margin-top: 1.75rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--sec-ink);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s var(--sec-ease);
+}
+
+.sec-btn:hover {
+  background: var(--sec-green);
+  transform: translateY(-1px);
+}
+
+.sec-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--sec-ease);
+}
+
+.sec-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Horizontal tracks (rooms, hospitality) — swipe on phones, grid on desktop */
+
+.rooms-track,
+.hosp-track {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0 var(--sec-wrap) 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-left: var(--pad);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rooms-track::-webkit-scrollbar,
+.hosp-track::-webkit-scrollbar {
+  display: none;
+}
+
+.rooms-track::after,
+.hosp-track::after {
+  content: "";
+  flex: 0 0 1px;
+}
+
+/* ---------- Philosophy ---------- */
+
+.phil {
+  background: #ffffff;
+}
+
+.phil-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 54rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.phil-head .sec-kicker {
+  justify-content: center;
+}
+
+.phil-head .sec-title {
+  max-width: 20ch;
+}
+
+.phil-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "lead lead"
+    "dining balcony"
+    "points points";
+  gap: 0.75rem;
+  max-width: 1400px;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+}
+
+.phil-photo {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--sec-radius);
+  background: #e7e4dc;
+}
+
+.phil-photo.is-lead {
+  grid-area: lead;
+  aspect-ratio: 4 / 3;
+}
+
+.phil-photo.is-dining {
+  grid-area: dining;
+  aspect-ratio: 1;
+}
+
+.phil-photo.is-balcony {
+  grid-area: balcony;
+  aspect-ratio: 1;
+}
+
+.phil-photo img {
+  object-fit: cover;
+  transition: transform 1.2s var(--sec-ease);
+}
+
+.phil-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 14, 12, 0) 50%, rgba(10, 14, 12, 0.62) 100%);
+}
+
+.phil-photo figcaption {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.95rem;
+  left: 1.1rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  color: #ffffff;
+}
+
+.phil-photo figcaption strong {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.phil-photo figcaption span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.82rem;
+}
+
+@media (hover: hover) {
+  .phil-photo:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.phil-points {
+  grid-area: points;
+  display: grid;
+  margin: 0;
+  padding: 0.35rem 1.25rem;
+  list-style: none;
+  border-radius: var(--sec-radius);
+  background: var(--sec-cream);
+}
+
+.phil-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 0;
+}
+
+.phil-points li + li {
+  border-top: 1px solid var(--sec-line);
+}
+
+.phil-icon,
+.hosp-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--sec-green);
+}
+
+.phil-icon .stay-icon,
+.hosp-icon .stay-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.phil-points strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.phil-points p {
+  margin: 0.2rem 0 0;
+  color: var(--sec-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* ---------- Rooms ---------- */
+
+.rooms {
+  background: var(--sec-cream);
+}
+
+.rooms-head {
+  display: grid;
+  gap: 0.5rem 3rem;
+  max-width: 1400px;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+}
+
+.room-card {
+  position: relative;
+  flex: 0 0 min(78vw, 340px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--sec-radius);
+  background: #e7e4dc;
+  isolation: isolate;
+  scroll-snap-align: start;
+}
+
+.room-card img {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 1.2s var(--sec-ease);
+}
+
+.room-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 14, 12, 0.15) 0%, rgba(10, 14, 12, 0) 30%, rgba(10, 14, 12, 0) 50%, rgba(10, 14, 12, 0.75) 100%);
+}
+
+@media (hover: hover) {
+  .room-card:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.room-index {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.room-info {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  color: #ffffff;
+}
+
+.room-info h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.room-info ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room-info li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.8rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+.room-info .stay-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Kitchen */
+
+.kitchen {
+  display: grid;
+  max-width: 1400px;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  overflow: hidden;
+  border-radius: var(--sec-radius);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(26, 31, 28, 0.04), 0 24px 60px -30px rgba(26, 31, 28, 0.25);
+}
+
+.kitchen-photo {
+  position: relative;
+  min-height: 260px;
+  aspect-ratio: 16 / 11;
+  background: #e7e4dc;
+}
+
+.kitchen-photo img {
+  object-fit: cover;
+}
+
+.kitchen-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.kitchen-copy h3 {
+  margin: 0.8rem 0 0;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.kitchen-copy > p {
+  margin: 0.9rem 0 0;
+  color: var(--sec-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.kitchen-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kitchen-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: var(--sec-cream);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.kitchen-list .stay-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--sec-green);
+}
+
+.kitchen-copy .sec-btn {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Hospitality ---------- */
+
+.hosp {
+  background: #ffffff;
+}
+
+.hosp-head {
+  display: grid;
+  gap: 0.5rem 3rem;
+  max-width: 1400px;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+}
+
+.hosp-card {
+  display: flex;
+  flex: 0 0 min(78vw, 320px);
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: var(--sec-radius);
+  background: var(--sec-cream);
+  scroll-snap-align: start;
+  transition: transform 0.4s var(--sec-ease), box-shadow 0.4s ease, background 0.4s ease;
+}
+
+@media (hover: hover) {
+  .hosp-card:hover {
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(26, 31, 28, 0.05), 0 24px 50px -24px rgba(26, 31, 28, 0.28);
+    transform: translateY(-4px);
+  }
+}
+
+.hosp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.25rem;
+}
+
+.hosp-card:hover .hosp-icon {
+  background: var(--sec-cream);
+}
+
+.hosp-index {
+  color: var(--sec-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hosp-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hosp-card > p {
+  margin: 0.45rem 0 0;
+  color: var(--sec-muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.hosp-highlight {
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+.hosp-highlight strong {
+  display: block;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hosp-highlight span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--sec-muted);
+  font-size: 0.82rem;
+}
+
+.hosp-card ul {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hosp-card li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--sec-line);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 700px) {
+  .phil-bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "lead lead dining"
+      "lead lead balcony"
+      "points points points";
+  }
+
+  .phil-photo.is-lead,
+  .phil-photo.is-dining,
+  .phil-photo.is-balcony {
+    aspect-ratio: auto;
+  }
+
+  .phil-photo.is-dining,
+  .phil-photo.is-balcony {
+    min-height: clamp(200px, 24vw, 330px);
+  }
+
+  .phil-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .phil-points li {
+    padding: 0;
+  }
+
+  .phil-points li + li {
+    padding-left: 1.5rem;
+    border-top: 0;
+    border-left: 1px solid var(--sec-line);
+  }
+}
+
+@media (min-width: 900px) {
+  .rooms-head,
+  .hosp-head {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .rooms-head .sec-lede,
+  .hosp-head .sec-lede {
+    margin: 0 0 0.4rem;
+  }
+
+  .kitchen {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .kitchen-photo {
+    aspect-ratio: auto;
+    min-height: 480px;
+  }
+
+  .kitchen-copy {
+    justify-content: center;
+  }
+
+  .kitchen-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .rooms-track,
+  .hosp-track {
+    display: grid;
+    gap: 1rem;
+    overflow: visible;
+  }
+
+  .rooms-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hosp-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .rooms-track::after,
+  .hosp-track::after {
+    display: none;
+  }
+
+  .room-card {
+    aspect-ratio: 4 / 5;
+  }
+
+  .hosp-card {
+    min-height: 420px;
+    padding: 1.75rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .phil-head {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .phil-head .sec-kicker {
+    justify-content: flex-start;
+  }
+
+  .phil-bento {
+    padding: 0;
+  }
+
+  .phil-photo:not(.is-lead) figcaption span {
+    display: none;
+  }
+
+  .phil-photo:not(.is-lead) figcaption {
+    right: 0.8rem;
+    bottom: 0.75rem;
+    left: 0.85rem;
+  }
+
+  .kitchen-list {
+    gap: 0.4rem;
+  }
+
+  .kitchen-list li {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.84rem;
+  }
+
+  .hosp-card-top {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phil-photo img,
+  .room-card img,
+  .hosp-card,
+  .sec-btn,
+  .sec-btn svg {
+    transition: none;
+  }
+}

@@ -8,52 +8,65 @@ const EMAIL = "rainhomestaykochi@gmail.com";
 
 export function LocationRadar() {
   return (
-    <section className="location-section" id="location">
-      <div className="place">
-        <div className="place-copy">
-          <p className="place-kicker">
+    <section className="loc" id="location" aria-labelledby="loc-title">
+      <div className="loc-inner">
+        <header className="loc-head">
+          <p className="loc-kicker">
             <span>Enviable coordinates</span>
             <span>10.0088° N, 76.3330° E</span>
           </p>
-          <h2>Tucked into Satellite Township, minutes from every landmark in Kochi.</h2>
-          <p className="place-address">
-            Indira Junction, Rajiv Junction, Satellite Township, Padamughal, Kakkanad, Kochi, Kerala 682030.
-            A quiet pocket off the main traffic, with a short drive across the city.
-          </p>
-          <ul className="place-times">
-            {nearby.map((dest) => (
-              <li key={dest.name}>
-                <span>{dest.name}</span>
-                <span>
-                  {dest.time || dest.distance}
-                  {dest.time ? <small>{dest.distance}</small> : null}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div className="place-actions">
-            <a href={MAPS_URL} target="_blank" rel="noreferrer">
-              Google Maps
-            </a>
-            <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
-              Directions
-            </a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-              WhatsApp
-            </a>
+          <h2 id="loc-title">
+            Tucked into Satellite Township, <em>minutes from every landmark in Kochi.</em>
+          </h2>
+        </header>
+
+        <div className="loc-grid">
+          <div className="loc-map">
+            <iframe
+              title="Rain Homestay on the map"
+              src="https://maps.google.com/maps?q=10.008771,76.333028&z=15&hl=en&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <div className="loc-pin">
+              <p className="loc-pin-label">Rain Homestay</p>
+              <address>
+                Indira Junction, Rajiv Junction, Satellite Township, Padamughal, Kakkanad, Kochi, Kerala 682030
+              </address>
+              <div className="loc-pin-actions">
+                <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer" className="is-solid">
+                  Directions
+                </a>
+                <a href={MAPS_URL} target="_blank" rel="noreferrer">
+                  Google Maps
+                </a>
+              </div>
+            </div>
           </div>
-          <p className="place-contact">
-            <a href={`tel:${PHONE}`}>+91 81297 30777</a>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </p>
-        </div>
-        <div className="place-map">
-          <iframe
-            title="Rain Homestay on the map"
-            src="https://maps.google.com/maps?q=10.008771,76.333028&z=15&hl=en&output=embed"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+
+          <div className="loc-side">
+            <p className="loc-side-lede">
+              A quiet pocket off the main traffic, with a short drive across the city.
+            </p>
+            <ol className="loc-times">
+              {nearby.map((dest) => (
+                <li key={dest.name}>
+                  <span className="loc-name">{dest.name}</span>
+                  <span className="loc-dist">
+                    {dest.distance}
+                    {dest.time ? <small>{dest.time}</small> : null}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div className="loc-contact">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="is-whatsapp">
+                WhatsApp
+              </a>
+              <a href={`tel:${PHONE}`}>+91 81297 30777</a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

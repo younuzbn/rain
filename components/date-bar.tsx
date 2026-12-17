@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
+import { lastDepartFor, useUnavailable } from "@/lib/availability";
 
 const weekdays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const monthNames = [
@@ -99,6 +100,7 @@ export function DateBar({
   const dockRef = useRef<HTMLFormElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
   const nights = useMemo(() => nightsBetween(arrive, depart), [arrive, depart]);
+  const unavailable = useUnavailable();
 
   useEffect(() => {
     const now = startOfDay(new Date());
@@ -145,11 +147,14 @@ export function DateBar({
   const chooseDay = (iso: string) => {
     if (iso < today) return;
     if (picking === "arrive" || !arrive || iso <= arrive) {
+      if (unavailable.has(iso)) return;
       setArrive(iso);
       if (depart && iso >= depart) setDepart("");
       setPicking("depart");
       return;
     }
+    const limit = lastDepartFor(arrive, unavailable);
+    if (limit && iso > limit) return;
     setDepart(iso);
     setOpen(false);
   };
@@ -262,6 +267,7 @@ export function DateBar({
           onNext={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))}
           onPick={chooseDay}
           onHover={setHover}
+          unavailable={unavailable}
           onClear={() => {
             setArrive(tomorrowIso());
             setDepart("");
@@ -290,7 +296,9 @@ export function StayCalendar({
   onPick,
   onHover,
   onClear,
+  unavailable,
 }: {
+  unavailable?: Set<string>;
   popRef: RefObject<HTMLDivElement | null>;
   anchor: HTMLElement | null;
   cursor: Date;
@@ -336,6 +344,8 @@ export function StayCalendar({
     };
   }, [anchor, months, cursor, popRef]);
 
+  const departLimit = picking === "depart" && arrive && unavailable ? lastDepartFor(arrive, unavailable) : "";
+
   const panels = Array.from({ length: months }, (_, index) => {
     const date = new Date(cursor.getFullYear(), cursor.getMonth() + index, 1);
     return { year: date.getFullYear(), month: date.getMonth() };
@@ -373,7 +383,10 @@ export function StayCalendar({
               {monthCells(panel.year, panel.month).map((date, index) => {
                 if (!date) return <span key={`e-${index}`} />;
                 const iso = toIso(date);
-                const disabled = iso < today;
+                const closed = Boolean(unavailable?.has(iso));
+                const choosingDepart = picking === "depart" && Boolean(arrive) && iso > arrive;
+                const disabled =
+                  iso < today || (choosingDepart ? Boolean(departLimit) && iso > departLimit : closed);
                 const selected = iso === arrive || iso === depart;
                 const inRange = Boolean(arrive && rangeEnd && iso > arrive && iso < rangeEnd);
                 const start = iso === arrive && Boolean(rangeEnd);
@@ -381,13 +394,17 @@ export function StayCalendar({
                 return (
                   <span
                     key={iso}
-                    className={`stay-cal-cell ${inRange ? "is-range" : ""} ${start ? "is-start" : ""} ${end ? "is-end" : ""}`}
+                    className={`stay-cal-cell ${inRange ? "is-range" : ""} ${start ? "is-start" : ""} ${end ? "is-end" : ""} ${
+                      closed ? "is-closed" : ""
+                    }`}
                   >
                     <button
                       type="button"
                       disabled={disabled}
                       className={`${selected ? "is-selected" : ""} ${iso === today ? "is-today" : ""}`}
-                      aria-label={date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+                      aria-label={`${date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}${
+                        closed ? ", booked" : ""
+                      }`}
                       aria-pressed={selected}
                       onMouseEnter={() => onHover(iso)}
                       onFocus={() => onHover(iso)}

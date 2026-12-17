@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { house, siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./stay.css";
+import "./sections.css";
+import "./home-end.css";
 
 const description =
   "Entire private home in Satellite Township, Padamughal, Kakkanad, Kochi. Three rooms, a maid room, three bathrooms, an 80 ft verandah, a full kitchen, and parking for 8–10 cars. ₹10,000 a night for one group.";
