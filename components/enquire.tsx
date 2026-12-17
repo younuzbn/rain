@@ -437,8 +437,11 @@ function StayPage({ initial }: { initial: EnquiryInput }) {
 
         <div className="rsv-confirm">
           <p className="rsv-fine">
-            By sending this request you are asking the host to hold these dates. The host replies to confirm before
-            anything is paid.
+            By sending this request you are asking the host to hold these dates, and you agree to the{" "}
+            <a href="/house-guide#house-rules" target="_blank" rel="noopener">
+              house rules
+            </a>
+            . The host replies to confirm before anything is paid.
           </p>
 
           {error && (

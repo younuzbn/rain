@@ -1032,6 +1032,71 @@
   line-height: 1.4;
 }
 
+.bkc-guide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 24px 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #e3ece6;
+  color: #12301f;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.bkc-guide:hover {
+  background: #d6e4db;
+}
+
+.bkc-guide-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.bkc-guide svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bkc-guide > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.bkc-guide strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.bkc-guide small {
+  color: #4a5d53;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.bkc-guide-arrow {
+  flex: none;
+}
+
+.rsv-fine a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .bkc-actions {
   display: grid;
   gap: 10px;
@@ -1162,8 +1227,12 @@
     height: 150px;
   }
 
+  .bkc-guide {
+    margin: 14px 18px 0;
+  }
+
   .bkc-actions {
-    padding: 16px 18px 20px;
+    padding: 14px 18px 20px;
   }
 
   .bkc-actions {

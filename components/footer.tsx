@@ -12,6 +12,7 @@ const visit = [
   { href: "/#experiences", label: "Hospitality" },
   { href: "/#gallery", label: "Archive" },
   { href: "/#location", label: "Location" },
+  { href: "/house-guide", label: "House guide" },
 ];
 
 export function Footer() {
@@ -68,6 +69,7 @@ export function Footer() {
         <div className="ft-base">
           <p>© 2026 Rain Homestay, Kakkanad.</p>
           <nav aria-label="Policies">
+            <Link href="/house-guide">House rules</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
           </nav>

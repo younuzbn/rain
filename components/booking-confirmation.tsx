@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import QRCode from "qrcode";
 import { formatStayDate } from "@/components/date-bar";
-import { house } from "@/lib/site";
+import { house, siteUrl } from "@/lib/site";
 import { inr } from "@/lib/stay";
 
 export type Confirmation = {
@@ -39,7 +40,7 @@ const guestsLabel = (n: number) => `${n} ${n === 1 ? "guest" : "guests"}`;
 async function confirmationImage(c: Confirmation): Promise<string> {
   const scale = 2;
   const width = 540;
-  const height = 860;
+  const height = 900;
   const canvas = document.createElement("canvas");
   canvas.width = width * scale;
   canvas.height = height * scale;
@@ -124,6 +125,12 @@ async function confirmationImage(c: Confirmation): Promise<string> {
   ctx.font = font(400, 12);
   const contact = `${house.phone} · ${house.email}`;
   ctx.fillText(contact, (width - ctx.measureText(contact).width) / 2, 800);
+
+  // Where to read the house rules
+  ctx.fillStyle = "#1F4D38";
+  ctx.font = font(600, 13);
+  const guide = `House guide and rules: ${siteUrl.replace(/^https?:\/\//, "")}/house-guide`;
+  ctx.fillText(guide, (width - ctx.measureText(guide).width) / 2, 870);
 
   return canvas.toDataURL("image/png");
 }
@@ -254,6 +261,21 @@ export function BookingConfirmation({ confirmation, onClose }: { confirmation: C
             <figcaption>Take a screenshot or download this to keep your booking ID.</figcaption>
           </figure>
         </div>
+
+        <Link href="/house-guide" className="bkc-guide" target="_blank" rel="noopener">
+          <span className="bkc-guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h6M8 11h6" />
+            </svg>
+          </span>
+          <span>
+            <strong>Read the house guide</strong>
+            <small>House rules, check-out steps and emergency numbers</small>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="bkc-guide-arrow">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </Link>
 
         <div className="bkc-actions">
           <button type="button" className="bkc-download" onClick={download} disabled={saving}>
